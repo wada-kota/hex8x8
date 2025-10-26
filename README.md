@@ -1,73 +1,106 @@
-# React + TypeScript + Vite
+# Hex -> 8x8
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+16 進数の入力から **8x8 のドット絵** を生成する SPA です。 Feature-Sliced Design（FSD）をベースに、ランダム生成・PNG 出力・スケール調整・色調整・Tweet 用テキスト生成を最小構成で実装します。
 
-Currently, two official plugins are available:
+## 🌱 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Hex 値の入力
+- ランダム生成
+- PNG 出力
+- スケール調整
+- 色調整（前景・背景）
+- ライブプレビュー
+- グリッド表示切り替え
+- Tweet テキスト生成（タグ付き）
 
-## React Compiler
+## ⚙️ Architecture: Feature-Sliced Design
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+本プロジェクトはフロントエンドのスケーラブルな設計手法である、 **Feature-Sliced Design（FSD）** に基づいて構成されています。 小規模なアプリでも将来的な拡張・再利用・チーム開発を意識して設計を分離しています。
 
-## Expanding the ESLint configuration
+https://feature-sliced.design/ja
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🗺️ 概要
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+FSD は、フロントエンドを「責務の階層（Layers）」で整理し、 各層の中を「意味の単位（Slices）」に分割、その内部を「役割（Segments）」で構成します。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- 上位層 → 下位層の依存は OK
+- 下位層 → 上位層の依存は NG
+- スライス間の参照は、必ず index.ts を通じて行う（直 import は禁止）
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1️⃣ Layer（レイヤー）
+
+アプリ全体を責務ごとに分類した大枠です。
+各レイヤーは「どの範囲の知識を持っていいか」が明確に定義されています。
+
+```
+└─ src
+  ├─ app
+  ├─ pages
+  ├─ widgets
+  ├─ features
+  ├─ entities
+  └─ shared
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Layer        | 役割                                                                           | 例                                 |
+| ------------ | ------------------------------------------------------------------------------ | ---------------------------------- |
+| **app**      | アプリ全体の外枠。ルーティング、Provider、レイアウト、グローバルスタイルなど。 | `App.tsx`, `providers/`, `styles/` |
+| **pages**    | ページ（画面）単位。複数の widget や feature を組み合わせて構成。              | `home/`, `settings/`               |
+| **widgets**  | ページ内セクション。複数の feature / entity を束ねて構成するコンテナ。         | `login-form/`, `control-panel/`    |
+| **features** | 機能（ユースケース）単位。1 つの操作に責務を絞る。                             | `auth/`, `pixel-art/`              |
+| **entities** | ドメインモデル単位。データ構造と関連ロジックを保持。                           | `user/`, `bitmap/`                 |
+| **shared**   | プロジェクト共通の技術リソース。汎用 UI・関数・定数など。                      | `ui/`, `lib/`, `config/`           |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+> 💡 app と shared は「技術的レイヤー」なので、他レイヤーのようにスライスを細かく切らず、 ui/, lib/, config/ などの **セグメント単位** で構成します。
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2️⃣ Slice（スライス）
+
+レイヤー直下に存在する **独立したモジュール単位**。
+「ひとつの機能」「ひとつのドメイン」を表します。
+
 ```
+└─ src
+  ├─ features
+  │  └─ pixelArt ... スライス（1 つの機能）
+  └─ entities
+      └─ bitmap ... スライス（1 つのドメイン）
+```
+
+スライスは他のスライスに依存せず、**自身の公開 API (index.ts)** を通して外部と通信します。
+
+### 3️⃣ Segment（セグメント）
+
+スライス内部のディレクトリ構成。
+役割ごとに分けることで、責務を明確化します。
+
+```
+└─ src
+  └─ features
+    └─ pixelArt
+    ├─ model
+    ├─ ui
+    ├─ lib
+    └─ index.ts ... pixelArt スライスの公開 API
+```
+
+| Segment     | 役割                                       | 例                            |
+| ----------- | ------------------------------------------ | ----------------------------- |
+| **ui/**     | 見た目の定義。React コンポーネントを配置。 | `Controls.tsx`, `Preview.tsx` |
+| **model/**  | 状態・Hooks・ビジネスロジック。            | `usePixelArt.ts`              |
+| **lib/**    | 純関数・小さなユーティリティ。             | `hexToByte.ts`                |
+| **api/**    | 通信ロジック。                             | `fetchUser.ts`                |
+| **config/** | 設定・定数。                               | `palettes.ts`                 |
+
+### 🚀 アーキテクチャ方針の要約
+
+- **app/shared** は技術レイヤー。スライスを持たずセグメントで構成。
+- **entities/features** がアプリの中核。
+- **widgets/pages** が組み立て担当。
+- **全ての import は index.ts 経由**。
+- **下位 → 上位の依存は禁止**。
+
+この構成により、以下のメリットを得られます。
+
+- 小規模でもスケーラブルに保守可能
+- 各機能を単体で理解・差し替え・再利用しやすい
+- アプリが大きくなっても依存関係が破綻しにくい
