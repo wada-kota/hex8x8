@@ -12,5 +12,9 @@ export default defineConfig([
       globals: globals.browser,
     },
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    plugins: {
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
+    },
   },
 ]);
