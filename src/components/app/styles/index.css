@@ -30,16 +30,16 @@
     --muted-foreground: 195 2% 61.6%;
 
     /* --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --accent-foreground: 240 5.9% 10%;  */
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%; */
+    --destructive-foreground: 0 0% 98%;
 
     --border: 240 5.9% 90%;
 
     --input: 240 5.9% 90%;
 
-    --ring: 240 5.9% 10%;
+    --ring: 211.4 79.3% 47.3%;
 
     --radius: 0.5rem;
   }
