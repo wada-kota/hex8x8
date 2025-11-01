@@ -1,7 +1,8 @@
 import * as React from 'react';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
-
 import { cn } from '@shared/lib';
+
+type TabsVariant = 'default' | 'underline';
 
 function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   return (
@@ -18,7 +19,7 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimi
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        'bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-lg p-[3px]',
+        'flex w-full border-b bg-transparent p-0 text-sm text-muted-foreground',
         className,
       )}
       {...props}
@@ -26,14 +27,31 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimi
   );
 }
 
-function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+function TabsTrigger({
+  className,
+  variant = 'default',
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.Trigger> & { variant?: TabsVariant }) {
+  const base =
+    'relative flex flex-1 items-center justify-center font-medium transition-colors focus-visible:outline-none disabled:opacity-50 disabled:pointer-events-none';
+
+  const variants: Record<TabsVariant, string> = {
+    default:
+      'h-[calc(100%-1px)] gap-1.5 rounded-md border border-transparent px-2 py-1 ' +
+      'data-[state=active]:bg-background data-[state=active]:shadow-sm focus-visible:ring-[3px] ' +
+      'focus-visible:ring-ring/50 text-muted-foreground data-[state=active]:text-foreground',
+    underline:
+      'px-0 py-2 text-center text-muted-foreground hover:text-foreground data-[state=active]:text-foreground ' +
+      'bg-transparent border-0 [border:none!important] shadow-none [box-shadow:none!important] ' +
+      'before:absolute before:bottom-0 before:left-0 before:right-0 before:h-[1px] ' +
+      'before:bg-muted-foreground/30 before:transition-colors before:origin-left ' +
+      'data-[state=active]:before:bg-primary',
+  };
+
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
-      className={cn(
-        "data-[state=active]:bg-background focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:shadow-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      className={cn(base, variants[variant], className)}
       {...props}
     />
   );
