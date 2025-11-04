@@ -11,7 +11,7 @@ export default meta;
 type Story = StoryObj<typeof Board>;
 
 const boardWithPattern = (() => {
-  const board = createEmptyBoard(8);
+  const board = createEmptyBoard();
 
   board.pixels[0][0].value = 1;
   board.pixels[1][1].value = 1;
