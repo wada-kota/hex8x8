@@ -8,7 +8,7 @@ export function createEmptyBoard(size: number): Board {
   const pixels: Pixel[][] = Array.from({ length: size }, (_, row) =>
     Array.from({ length: size }, (_, col) => ({
       coord: { row, col },
-      value: 1,
+      value: 0,
     })),
   );
 
