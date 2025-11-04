@@ -26,11 +26,6 @@ interface Props {
    * ボードの背景色
    */
   backgroundColor?: string;
-
-  /**
-   * グリッド線を表示するかどうか
-   */
-  showGrid?: boolean;
 }
 
 export const Board: FC<Props> = ({
@@ -39,10 +34,7 @@ export const Board: FC<Props> = ({
   pixelColor,
   pixelSize = 24,
   backgroundColor = '#e4e4e7',
-  showGrid = false,
 }) => {
-  const gridColor = showGrid ? backgroundColor : pixelColor;
-
   return (
     <div
       className={className}
@@ -50,8 +42,7 @@ export const Board: FC<Props> = ({
         display: 'grid',
         gridTemplateColumns: `repeat(${board.size}, ${pixelSize}px)`,
         gridTemplateRows: `repeat(${board.size}, ${pixelSize}px)`,
-        gap: '1px',
-        backgroundColor: gridColor,
+        backgroundColor,
       }}
     >
       {board.pixels.flat().map((pixel) => (
