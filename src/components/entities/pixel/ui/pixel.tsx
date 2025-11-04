@@ -5,10 +5,19 @@ import type { Pixel as PixelModel } from '../model/types';
 interface Props extends Pick<PixelModel, 'coord' | 'value'> {
   className?: string;
 
+  /**
+   * ピクセルの色
+   */
   color?: string;
 
+  /**
+   * ピクセルのサイズ
+   */
   size?: number;
 
+  /**
+   * ピクセルをクリックした時のコールバック
+   */
   onClick?: () => void;
 }
 
