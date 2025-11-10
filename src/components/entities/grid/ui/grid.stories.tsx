@@ -11,4 +11,9 @@ type Story = StoryObj<typeof Grid>;
 
 export const Default: Story = {
   args: {},
+  render: () => (
+    <div style={{ width: '192px', height: '192px', position: 'relative' }}>
+      <Grid />
+    </div>
+  ),
 };
