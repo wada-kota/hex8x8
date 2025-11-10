@@ -1,4 +1,6 @@
-import type { FC, CSSProperties } from 'react';
+import type { FC } from 'react';
+
+import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
 
 interface Props {
   className?: string;
@@ -9,22 +11,50 @@ interface Props {
   color?: string;
 
   /**
+   * ボード一辺のサイズ
+   */
+  boardSize?: number;
+
+  /**
    * ピクセルのサイズ
    */
   pixelSize?: number;
 }
 
-export const Grid: FC<Props> = ({ className, color = '#bababa', pixelSize = 24 }) => {
-  const gridStyle: CSSProperties = {
-    backgroundImage: `
-      linear-gradient(to right, ${color} 1px, transparent 1px),
-      linear-gradient(to bottom, ${color} 1px, transparent 1px)
-    `,
-    backgroundSize: `${pixelSize}px ${pixelSize}px`,
-    pointerEvents: 'none',
-    position: 'absolute',
-    inset: 0,
-  };
+export const Grid: FC<Props> = ({
+  className,
+  color = '#bababa',
+  boardSize = DEFAULT_BOARD_SIZE,
+  pixelSize = 24,
+}) => {
+  const totalSize = boardSize * pixelSize;
 
-  return <div className={className} style={gridStyle} />;
+  // 縦線
+  const verticalLines = Array.from({ length: boardSize - 1 }, (_, i) => {
+    const x = (i + 1) * pixelSize;
+
+    return (
+      <line key={`v-${i}`} x1={x} y1={0} x2={x} y2={totalSize} stroke={color} strokeWidth={1} />
+    );
+  });
+
+  // 横線
+  const horizontalLines = Array.from({ length: boardSize - 1 }, (_, i) => {
+    const y = (i + 1) * pixelSize;
+
+    return (
+      <line key={`h-${i}`} x1={0} y1={y} x2={totalSize} y2={y} stroke={color} strokeWidth={1} />
+    );
+  });
+
+  return (
+    <svg
+      className={className}
+      style={{ pointerEvents: 'none', position: 'absolute', inset: 0 }}
+      width={totalSize}
+      height={totalSize}
+    >
+      {[...verticalLines, ...horizontalLines]}
+    </svg>
+  );
 };
