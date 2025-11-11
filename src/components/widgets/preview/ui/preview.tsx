@@ -1,14 +1,20 @@
 import type { FC } from 'react';
 
 import { Grid } from '@/components/entities/grid';
-import { Board, createEmptyBoard } from '@/components/entities/board';
+import { Board } from '@/components/entities/board';
+
+import { useTogglePixel } from '@/components/features/toggle-pixel';
+
+import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
 
 interface Props {
   className?: string;
 }
 
 export const Preview: FC<Props> = () => {
-  const board = createEmptyBoard();
+  // TODO: ボードサイズ変更機能の実装（ローンチ後）
+  const { board, handleTogglePixel } = useTogglePixel(DEFAULT_BOARD_SIZE);
+
   // TODO: スケール機能を実装する
   const pixelSize = 24;
   // TODO: カラーピッカー機能を実装する
@@ -44,6 +50,7 @@ export const Preview: FC<Props> = () => {
           pixelColor={pixelColor}
           pixelSize={pixelSize}
           backgroundColor={boardColor}
+          onPixelClick={handleTogglePixel}
         />
       </div>
     </div>
