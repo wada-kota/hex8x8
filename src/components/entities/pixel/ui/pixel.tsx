@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 
 import type { Pixel as PixelModel } from '../model/types';
+import type { Coord } from '@/components/entities/pixel';
 
 interface Props extends Pick<PixelModel, 'coord' | 'value'> {
   className?: string;
@@ -18,7 +19,7 @@ interface Props extends Pick<PixelModel, 'coord' | 'value'> {
   /**
    * ピクセルをクリックした時のコールバック
    */
-  onClick?: () => void;
+  onClick?: (coord: Coord) => void;
 }
 
 export const Pixel: FC<Props> = ({
@@ -42,7 +43,7 @@ export const Pixel: FC<Props> = ({
       }}
       data-row={row}
       data-col={col}
-      onClick={onClick}
+      onClick={() => onClick?.(coord)}
     />
   );
 };

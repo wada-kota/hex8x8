@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 
 import type { Board as BoardModel } from '../model/types';
+import type { Coord } from '@/components/entities/pixel';
 
 import { Pixel } from '@/components/entities/pixel/ui/pixel';
 
@@ -26,6 +27,11 @@ interface Props {
    * ボードの背景色
    */
   backgroundColor?: string;
+
+  /**
+   * ピクセルをクリックした時のコールバック
+   */
+  onPixelClick?: (coord: Coord) => void;
 }
 
 export const Board: FC<Props> = ({
@@ -34,6 +40,7 @@ export const Board: FC<Props> = ({
   pixelColor,
   pixelSize = 24,
   backgroundColor = '#e4e4e7',
+  onPixelClick,
 }) => {
   return (
     <div
@@ -52,6 +59,7 @@ export const Board: FC<Props> = ({
           value={pixel.value}
           color={pixelColor}
           size={pixelSize}
+          onClick={onPixelClick}
         />
       ))}
     </div>
