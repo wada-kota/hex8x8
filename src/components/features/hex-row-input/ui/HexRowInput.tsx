@@ -26,7 +26,7 @@ interface Props {
   onChange: ChangeEventHandler<HTMLInputElement>;
 }
 
-export const HexRowInput: FC<Props> = ({ value, onChange, isError = false, rowIndex }) => {
+export const HexRowInput: FC<Props> = ({ value, rowIndex, isError = false, onChange }) => {
   return (
     <div className="flex items-center gap-2">
       <span
