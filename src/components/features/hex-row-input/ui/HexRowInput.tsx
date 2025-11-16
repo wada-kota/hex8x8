@@ -1,49 +1,49 @@
-import type { FC, ChangeEventHandler } from 'react';
+import type { FC } from 'react';
 
 import { Input } from '@/components/shared/ui/input';
-
 import { cn } from '@/components/shared/lib/utils';
+
+import { useHexRowInput } from '../model/useHexRowInput';
 
 interface Props {
   /**
-   * 入力値
+   * 入力欄のインデックス
    */
-  value: string;
+  index: number;
 
   /**
-   * 行インデックス
+   * 正規化済みの値（16進数）
+   * .e.g '1a'
    */
-  rowIndex: number;
+  normalizedValue: string;
 
   /**
-   * 入力値が不正かどうか
+   * 入力欄を更新する時のコールバック
    */
-  isError?: boolean;
-
-  /**
-   * 入力に変更があった時のコールバック
-   */
-  onChange: ChangeEventHandler<HTMLInputElement>;
+  onChangeNormalized: (rowIndex: number, normalized: string) => void;
 }
 
-export const HexRowInput: FC<Props> = ({ value, rowIndex, isError = false, onChange }) => {
+export const HexRowInput: FC<Props> = ({ index, normalizedValue, onChangeNormalized }) => {
+  const { value, handleChange, isError } = useHexRowInput({
+    rowIndex: index,
+    normalizedValue,
+    onChangeNormalized,
+  });
+
   return (
     <div className="flex items-center gap-2">
       <span
         className="w-4 text-sm text-muted-foreground text-right"
         style={{ display: 'block', padding: '12px 16px' }}
       >
-        {rowIndex + 1}
+        {index + 1}
       </span>
       <Input
-        className={cn(
-          'font-mono text-center uppercase',
-          isError && 'border-destructive text-destructive',
-        )}
+        className={cn('font-mono text-center', isError && 'border-destructive text-destructive')}
+        placeholder="00 ~ FF"
         maxLength={2}
-        placeholder="0A"
         value={value}
-        onChange={onChange}
+        onChange={handleChange}
       />
     </div>
   );

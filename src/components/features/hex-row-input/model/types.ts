@@ -1,3 +1,5 @@
+import type { ChangeEvent } from 'react';
+
 export interface UseHexRowInputParams {
   /**
    * 行インデックス
@@ -13,4 +15,21 @@ export interface UseHexRowInputParams {
    * 正規値を変更した時のコールバック
    */
   onChangeNormalized?: (rowIndex: number, newValue: string) => void;
+}
+
+export interface UseHexRowInputReturn {
+  /**
+   * 入力値
+   */
+  value: string;
+
+  /**
+   * 入力値が不正かどうか
+   */
+  isError: boolean;
+
+  /**
+   * 入力された時のコールバック
+   */
+  handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }

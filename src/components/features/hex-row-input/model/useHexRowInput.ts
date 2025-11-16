@@ -1,43 +1,53 @@
 import { useState, useCallback, useEffect, type ChangeEvent } from 'react';
 
-import type { UseHexRowInputParams } from './types';
+import type { UseHexRowInputParams, UseHexRowInputReturn } from './types';
 
 /**
- * プレビュー1行分の16進数入力を管理するカスタムフック
+ * 16進数入力欄の状態を管理するカスタムフック
  */
 export function useHexRowInput({
   rowIndex,
   normalizedValue,
   onChangeNormalized,
-}: UseHexRowInputParams) {
-  const [rawValue, setRawValue] = useState(normalizedValue);
-  const [isError, setIsError] = useState(false);
+}: UseHexRowInputParams): UseHexRowInputReturn {
+  // 入力値を管理するステート
+  const [rawValue, setRawValue] = useState('');
 
-  const handleChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      const input = e.target.value;
-      setRawValue(input);
-
-      // 0〜9, A〜F のみ許可
-      const sanitized = input.replace(/[^0-9a-fA-F]/g, '');
-
-      const isValid = /^[0-9a-fA-F]{2}$/.test(sanitized);
-      setIsError(!isValid);
-
-      if (isValid) {
-        const upper = sanitized.toUpperCase();
-        onChangeNormalized?.(rowIndex, upper);
-      }
-    },
-    [rowIndex, onChangeNormalized],
-  );
-
-  // プレビューエリアでの変更を反映
+  // 入力が2桁の場合に値を正規化する
   useEffect(() => {
+    const sanitized = rawValue.replace(/[^0-9a-fA-F]/g, '');
+    if (sanitized.length !== 2) {
+      return;
+    }
+
+    onChangeNormalized?.(rowIndex, sanitized);
+  }, [rawValue, rowIndex, onChangeNormalized]);
+
+  /**
+   * 正規化済みの値が更新されたら入力値を更新
+   */
+  useEffect(() => {
+    if (normalizedValue === rawValue) {
+      return;
+    }
+
     setRawValue(normalizedValue);
   }, [normalizedValue]);
 
-  const displayValue = rawValue.toUpperCase();
+  // 入力欄の更新ハンドラー
+  const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setRawValue(e.target.value);
+  }, []);
 
-  return { value: displayValue, isError, handleChange };
+  const sanitized = rawValue.replace(/[^0-9a-fA-F]/g, '');
+  const hasInvalidChar = rawValue.length > 0 && sanitized.length !== rawValue.length;
+  const isIncomplete = !hasInvalidChar && rawValue.length === 1;
+
+  const isError = hasInvalidChar || isIncomplete;
+
+  return {
+    value: rawValue,
+    handleChange,
+    isError,
+  };
 }
