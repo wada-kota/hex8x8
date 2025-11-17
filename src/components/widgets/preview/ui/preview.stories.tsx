@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Preview } from './preview';
 
-import { useTogglePixel } from '@/components/features/toggle-pixel';
+import { useBoardState } from '@/components/widgets/board-editor';
+
 import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
 
 const meta: Meta<typeof Preview> = {
@@ -15,7 +16,7 @@ type Story = StoryObj<typeof Preview>;
 export const Default: Story = {
   args: {},
   render: () => {
-    const { board, handleTogglePixel } = useTogglePixel(DEFAULT_BOARD_SIZE);
+    const { board, handleTogglePixel } = useBoardState(DEFAULT_BOARD_SIZE);
 
     return <Preview board={board} onTogglePixel={handleTogglePixel} />;
   },
