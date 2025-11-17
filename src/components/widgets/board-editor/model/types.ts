@@ -1,5 +1,3 @@
-import type { Dispatch, SetStateAction } from 'react';
-
 import type { BoardModel } from '@/components/entities/board';
 import type { Coord } from '@/components/entities/pixel';
 
@@ -10,12 +8,12 @@ export interface UseTogglePixelReturn {
   board: BoardModel;
 
   /**
-   * ボードの更新用関数
-   */
-  setBoard: Dispatch<SetStateAction<BoardModel>>;
-
-  /**
    * 指定座標のピクセルを反転させる
    */
   handleTogglePixel: (coord: Coord) => void;
+
+  /**
+   * 1行分の16進数を受け取ってボード情報を更新する
+   */
+  updateRowFromHex: (rowIndex: number, hex: string) => void;
 }
