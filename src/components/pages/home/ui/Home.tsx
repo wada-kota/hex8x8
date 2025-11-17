@@ -1,0 +1,22 @@
+import { type FC } from 'react';
+
+import { Preview } from '@/components/widgets/preview';
+import { HexEditor } from '@/components/widgets/hex-editor';
+
+import { useBoardState, boardToHexRows } from '@/components/widgets/board-editor';
+
+import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
+
+export const Home: FC = () => {
+  // TODO: ボードサイズ変更機能の実装（ローンチ後）
+  const { board, handleTogglePixel, updateRowFromHex } = useBoardState(DEFAULT_BOARD_SIZE);
+  const rows = boardToHexRows(board);
+
+  return (
+    <div>
+      <Preview board={board} onTogglePixel={handleTogglePixel} />
+
+      <HexEditor rows={rows} onUpdateHex={updateRowFromHex} />
+    </div>
+  );
+};
