@@ -3,18 +3,24 @@ import type { FC } from 'react';
 import { Grid } from '@/components/entities/grid';
 import { Board } from '@/components/entities/board';
 
-import { useTogglePixel } from '@/components/features/toggle-pixel';
-
-import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
+import { type BoardModel } from '@/components/entities/board';
+import { type Coord } from '@/components/entities/pixel';
 
 interface Props {
   className?: string;
+
+  /**
+   * ボードの構成データ
+   */
+  board: BoardModel;
+
+  /**
+   * プレビュー上のピクセルをクリックして反転される時のコールバック
+   */
+  onTogglePixel: (coord: Coord) => void;
 }
 
-export const Preview: FC<Props> = () => {
-  // TODO: ボードサイズ変更機能の実装（ローンチ後）
-  const { board, handleTogglePixel } = useTogglePixel(DEFAULT_BOARD_SIZE);
-
+export const Preview: FC<Props> = ({ className, board, onTogglePixel }) => {
   // TODO: スケール機能を実装する
   const pixelSize = 24;
   // TODO: カラーピッカー機能を実装する
@@ -23,7 +29,7 @@ export const Preview: FC<Props> = () => {
   const boardColor = '#e4e4e7';
 
   return (
-    <div style={{ display: 'flex' }}>
+    <div className={className} style={{ display: 'flex' }}>
       {/* 行番号 */}
       <div className="flex flex-col justify-center mr-2 text-gray-500 text-sm leading-none">
         {Array.from({ length: board.size }, (_, i) => (
@@ -50,7 +56,7 @@ export const Preview: FC<Props> = () => {
           pixelColor={pixelColor}
           pixelSize={pixelSize}
           backgroundColor={boardColor}
-          onPixelClick={handleTogglePixel}
+          onPixelClick={onTogglePixel}
         />
       </div>
     </div>
