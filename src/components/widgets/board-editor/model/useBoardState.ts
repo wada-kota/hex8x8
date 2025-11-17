@@ -17,5 +17,25 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
     setBoard((prev) => togglePixel(prev, coord));
   }, []);
 
-  return { board, setBoard, handleTogglePixel };
+  /**
+   * 1行分の16進数を受け取ってボード情報を更新する
+   */
+  const updateRowFromHex = useCallback((rowIndex: number, hex: string) => {
+    const bits = parseInt(hex, 16)
+      .toString(2)
+      .padStart(8, '0')
+      .split('')
+      .map((bit) => (bit === '1' ? 1 : 0));
+
+    setBoard((prev) => {
+      const copy = structuredClone(prev);
+      for (let col = 0; col < 8; col++) {
+        copy.pixels[rowIndex][col].value = bits[col];
+      }
+
+      return copy;
+    });
+  }, []);
+
+  return { board, handleTogglePixel, updateRowFromHex };
 }
