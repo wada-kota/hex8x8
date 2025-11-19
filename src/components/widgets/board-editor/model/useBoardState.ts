@@ -37,5 +37,18 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
     });
   }, []);
 
-  return { board, handleTogglePixel, updateRowFromHex };
+  /**
+   * ピクセルの状態を初期化する
+   */
+  const clearPixels = useCallback(() => {
+    setBoard((prev) => {
+      const copy = structuredClone(prev);
+      const emptyBoard = createEmptyBoard(prev.size);
+
+      copy.pixels = emptyBoard.pixels;
+      return copy;
+    });
+  }, []);
+
+  return { board, handleTogglePixel, updateRowFromHex, clearPixels };
 }
