@@ -30,6 +30,18 @@ export const Ghost: Story = {
   },
 };
 
+export const Destructive: Story = {
+  args: {
+    variant: 'destructive',
+    children: (
+      <>
+        <IconUI icon="trash" />
+        削除
+      </>
+    ),
+  },
+};
+
 export const Icon: Story = {
   args: {
     size: 'icon',
