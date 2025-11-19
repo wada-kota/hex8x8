@@ -26,4 +26,14 @@ export interface UseTogglePixelReturn {
    * ピクセル状態をランダムに更新する
    */
   randomizePixels: () => void;
+
+  /**
+   * ボードの状態を元に戻す
+   */
+  undo: () => void;
+
+  /**
+   * 元に戻したボードの状態を進める
+   */
+  redo: () => void;
 }
