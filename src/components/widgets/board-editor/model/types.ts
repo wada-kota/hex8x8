@@ -16,4 +16,9 @@ export interface UseTogglePixelReturn {
    * 1行分の16進数を受け取ってボード情報を更新する
    */
   updateRowFromHex: (rowIndex: number, hex: string) => void;
+
+  /**
+   * ピクセル状態を初期化する
+   */
+  clearPixels: () => void;
 }
