@@ -1,8 +1,8 @@
 import { type FC, useCallback } from 'react';
 
 import { HexRowInput } from '@/components/features/hex-row-input';
-
-import { cn } from '@/components/shared/lib/utils';
+import { Button } from '@/components/shared/ui';
+import { Icon } from '@/components/shared/ui';
 
 interface Props {
   className?: string;
@@ -16,9 +16,25 @@ interface Props {
    * Hexを更新した時のコールバック
    */
   onUpdateHex: (rowIndex: number, hex: string) => void;
+
+  /**
+   * ランダム生成時のコールバック
+   */
+  onRandomPixels: () => void;
+
+  /**
+   * ピクセル初期化時のコールバック
+   */
+  onClearPixels: () => void;
 }
 
-export const HexEditor: FC<Props> = ({ className, rows, onUpdateHex }) => {
+export const HexEditor: FC<Props> = ({
+  className,
+  rows,
+  onUpdateHex,
+  onRandomPixels,
+  onClearPixels,
+}) => {
   // 対応する行の入力値を更新する
   const handleUpdateRow = useCallback((rowIndex: number, normalized: string) => {
     onUpdateHex(rowIndex, normalized);
@@ -26,17 +42,38 @@ export const HexEditor: FC<Props> = ({ className, rows, onUpdateHex }) => {
 
   return (
     <div
-      className={cn('grid grid-cols-2 gap-x-4 gap-y-2 min-w-[300px]', className)}
-      style={{ minWidth: '300px' }}
+      className={className}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-end',
+        gap: '24px',
+        minWidth: '300px',
+      }}
     >
-      {rows.map((normalized, rowIndex) => (
-        <HexRowInput
-          key={rowIndex}
-          index={rowIndex}
-          normalizedValue={normalized}
-          onChangeNormalized={handleUpdateRow}
-        />
-      ))}
+      {/* ランダム生成・リセット */}
+      <div style={{ display: 'flex', gap: '16px' }}>
+        <Button variant="secondary" onClick={onRandomPixels}>
+          <Icon icon="dice" />
+          ランダム生成
+        </Button>
+        <Button variant="destructive" onClick={onClearPixels}>
+          <Icon icon="trash" />
+          全消去
+        </Button>
+      </div>
+
+      {/* Hex 入力欄 */}
+      <div className="grid grid-cols-2 gap-x-4 gap-y-2 min-w-[300px]">
+        {rows.map((normalized, rowIndex) => (
+          <HexRowInput
+            key={rowIndex}
+            index={rowIndex}
+            normalizedValue={normalized}
+            onChangeNormalized={handleUpdateRow}
+          />
+        ))}
+      </div>
     </div>
   );
 };
