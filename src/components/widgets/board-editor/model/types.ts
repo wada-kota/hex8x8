@@ -21,4 +21,9 @@ export interface UseTogglePixelReturn {
    * ピクセル状態を初期化する
    */
   clearPixels: () => void;
+
+  /**
+   * ピクセル状態をランダムに更新する
+   */
+  randomizePixels: () => void;
 }
