@@ -4,6 +4,7 @@ import {
   PaletteIcon,
   Redo2Icon,
   Settings2Icon,
+  Trash2,
   Undo2Icon,
 } from 'lucide-react';
 
@@ -13,6 +14,7 @@ export const icons = {
   palette: PaletteIcon,
   redo: Redo2Icon,
   setting: Settings2Icon,
+  trash: Trash2,
   undo: Undo2Icon,
 };
 
