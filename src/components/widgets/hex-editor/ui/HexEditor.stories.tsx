@@ -14,7 +14,7 @@ type Story = StoryObj<typeof HexEditor>;
 
 export const Default: Story = {
   render: () => {
-    const { board, updateRowFromHex, randomizePixels, clearPixels } =
+    const { board, updateRowFromHex, randomizePixels, clearPixels, undo, redo } =
       useBoardState(DEFAULT_BOARD_SIZE);
     const rows = boardToHexRows(board);
 
@@ -24,6 +24,8 @@ export const Default: Story = {
         onUpdateHex={updateRowFromHex}
         onRandomPixels={randomizePixels}
         onClearPixels={clearPixels}
+        onUndo={undo}
+        onRedo={redo}
       />
     );
   },

@@ -26,6 +26,16 @@ interface Props {
    * ピクセル初期化時のコールバック
    */
   onClearPixels: () => void;
+
+  /**
+   * ボードの状態を戻す時のコールバック
+   */
+  onUndo: () => void;
+
+  /**
+   * ボードの状態を進める時のコールバック
+   */
+  onRedo: () => void;
 }
 
 export const HexEditor: FC<Props> = ({
@@ -34,6 +44,8 @@ export const HexEditor: FC<Props> = ({
   onUpdateHex,
   onRandomPixels,
   onClearPixels,
+  onUndo,
+  onRedo,
 }) => {
   // 対応する行の入力値を更新する
   const handleUpdateRow = useCallback((rowIndex: number, normalized: string) => {
@@ -51,6 +63,16 @@ export const HexEditor: FC<Props> = ({
         minWidth: '300px',
       }}
     >
+      {/* Undo・Redo */}
+      <div>
+        <Button variant="ghost" size="icon" onClick={onUndo}>
+          <Icon icon="undo" />
+        </Button>
+        <Button variant="ghost" size="icon" onClick={onRedo}>
+          <Icon icon="redo" />
+        </Button>
+      </div>
+
       {/* ランダム生成・リセット */}
       <div style={{ display: 'flex', gap: '16px' }}>
         <Button variant="secondary" onClick={onRandomPixels}>
