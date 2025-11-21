@@ -24,7 +24,7 @@ interface Props {
 }
 
 export const HexRowInput: FC<Props> = ({ index, normalizedValue, onChangeNormalized }) => {
-  const { value, handleChange, isError } = useHexRowInput({
+  const { value, isError, handleChange, handleBlur } = useHexRowInput({
     rowIndex: index,
     normalizedValue,
     onChangeNormalized,
@@ -44,6 +44,7 @@ export const HexRowInput: FC<Props> = ({ index, normalizedValue, onChangeNormali
         maxLength={2}
         value={value}
         onChange={handleChange}
+        onBlur={handleBlur}
       />
     </div>
   );

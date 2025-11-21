@@ -9,7 +9,7 @@ import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
 
 export const Home: FC = () => {
   // TODO: ボードサイズ変更機能の実装（ローンチ後）
-  const { board, handleTogglePixel, updateRowFromHex, randomizePixels, clearPixels } =
+  const { board, handleTogglePixel, updateRowFromHex, randomizePixels, clearPixels, undo, redo } =
     useBoardState(DEFAULT_BOARD_SIZE);
   const rows = boardToHexRows(board);
 
@@ -22,6 +22,8 @@ export const Home: FC = () => {
         onUpdateHex={updateRowFromHex}
         onRandomPixels={randomizePixels}
         onClearPixels={clearPixels}
+        onUndo={undo}
+        onRedo={redo}
       />
     </div>
   );

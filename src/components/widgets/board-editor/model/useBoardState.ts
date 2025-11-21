@@ -5,7 +5,8 @@ import type { Coord } from '@/components/entities/pixel';
 import type { UseTogglePixelReturn } from './types';
 
 import { createEmptyBoard } from '@/components/entities/board';
-import { togglePixel } from '../../../features/toggle-pixel/model/togglePixel';
+import { togglePixel } from '@/components/features/toggle-pixel/model/togglePixel';
+import { hexRowToBoard } from './hexRowToBoard';
 
 export function useBoardState(initialSize = 8): UseTogglePixelReturn {
   const [board, setBoard] = useState<BoardModel>(() => createEmptyBoard(initialSize));
@@ -44,25 +45,10 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
 
   /**
    * 1行分の16進数を受け取ってボード情報を更新する
+   * ※入力確定時に使用する
    */
   const updateRowFromHex = useCallback((rowIndex: number, hex: string) => {
-    applyChange((prev) => {
-      const size = prev.size;
-
-      const bits = parseInt(hex, 16)
-        .toString(2)
-        .padStart(size, '0')
-        .split('')
-        .map((bit) => (bit === '1' ? 1 : 0));
-
-      const newBoard = structuredClone(prev);
-
-      for (let col = 0; col < size; col++) {
-        newBoard.pixels[rowIndex][col].value = bits[col];
-      }
-
-      return newBoard;
-    });
+    applyChange((prev) => hexRowToBoard(prev, rowIndex, hex));
   }, []);
 
   /**

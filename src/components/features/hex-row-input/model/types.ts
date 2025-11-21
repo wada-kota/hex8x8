@@ -32,4 +32,9 @@ export interface UseHexRowInputReturn {
    * 入力された時のコールバック
    */
   handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
+
+  /**
+   * 入力が確定した時のコールバック
+   */
+  handleBlur: () => void;
 }
