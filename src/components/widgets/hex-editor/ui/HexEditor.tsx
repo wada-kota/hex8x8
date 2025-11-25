@@ -12,6 +12,10 @@ interface Props {
    */
   rows: string[];
 
+  canUndo: boolean;
+
+  canRedo: boolean;
+
   /**
    * Hexを更新した時のコールバック
    */
@@ -41,6 +45,8 @@ interface Props {
 export const HexEditor: FC<Props> = ({
   className,
   rows,
+  canUndo,
+  canRedo,
   onUpdateHex,
   onRandomPixels,
   onClearPixels,
@@ -65,10 +71,10 @@ export const HexEditor: FC<Props> = ({
     >
       {/* Undo・Redo */}
       <div>
-        <Button variant="ghost" size="icon" onClick={onUndo}>
+        <Button variant="ghost" size="icon" disabled={!canUndo} onClick={onUndo}>
           <Icon icon="undo" />
         </Button>
-        <Button variant="ghost" size="icon" onClick={onRedo}>
+        <Button variant="ghost" size="icon" disabled={!canRedo} onClick={onRedo}>
           <Icon icon="redo" />
         </Button>
       </div>

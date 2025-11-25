@@ -17,6 +17,9 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
   const undoStack = useRef<BoardModel[]>([]);
   const redoStack = useRef<BoardModel[]>([]);
 
+  const canUndo = undoStack.current.length > 0;
+  const canRedo = redoStack.current.length > 0;
+
   /**
    * ボードの状態を更新する時に呼び出す共通関数
    * undo スタックへの履歴追加と redo スタックの履歴削除を行う
@@ -135,5 +138,15 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
     });
   }, []);
 
-  return { board, handleTogglePixel, updateRowFromHex, clearPixels, randomizePixels, undo, redo };
+  return {
+    board,
+    canUndo,
+    canRedo,
+    handleTogglePixel,
+    updateRowFromHex,
+    clearPixels,
+    randomizePixels,
+    undo,
+    redo,
+  };
 }

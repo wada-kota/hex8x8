@@ -8,6 +8,16 @@ export interface UseTogglePixelReturn {
   board: BoardModel;
 
   /**
+   * Undo（取り消し）が可能かどうか
+   */
+  canUndo: boolean;
+
+  /**
+   * Redo（やり直し）が可能かどうか
+   */
+  canRedo: boolean;
+
+  /**
    * 指定座標のピクセルを反転させる
    */
   handleTogglePixel: (coord: Coord) => void;
