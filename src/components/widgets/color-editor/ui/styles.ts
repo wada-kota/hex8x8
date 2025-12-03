@@ -123,6 +123,27 @@ export const recentColorList = css`
   align-items: center;
 `;
 
+export const transparentColorButton = css`
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+  background-image:
+    linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%, #e5e7eb),
+    linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%, #e5e7eb);
+  background-size: 8px 8px;
+  background-position:
+    0 0,
+    4px 4px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: scale(1.1);
+  }
+`;
+
 export const recentColorButton = (color: string) => css`
   width: 24px;
   height: 24px;

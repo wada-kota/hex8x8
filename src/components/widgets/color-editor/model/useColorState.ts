@@ -14,7 +14,7 @@ export const useColorState = (): UseColorState => {
   // 前景色・背景色
   const [colors, setColors] = useState({
     foreground: '#000000',
-    background: '#FFFFFF',
+    background: 'transparent',
   });
   // 最近使った色リスト
   const [recentColors, setRecentColors] = useState<RecentColorsState>({
@@ -62,14 +62,27 @@ export const useColorState = (): UseColorState => {
         const filteredList = currentList.filter((c) => c !== newHex);
         const newList = [newHex, ...filteredList];
 
+        // background は先頭に透明ボタンが固定であるため、履歴としては 11 件までに制限する
+        const limit = activeColorKey === 'background' ? MAX_RECENT_COLORS - 1 : MAX_RECENT_COLORS;
+
         return {
           ...prev,
-          [activeColorKey]: newList.slice(0, MAX_RECENT_COLORS),
+          [activeColorKey]: newList.slice(0, limit),
         };
       });
     },
     [activeColorKey],
   );
+
+  /**
+   * 背景色を transparent にリセットする
+   */
+  const setTransparentBackground = useCallback(() => {
+    setColors((prev) => ({
+      ...prev,
+      background: 'transparent',
+    }));
+  }, []);
 
   return {
     colors,
@@ -80,5 +93,6 @@ export const useColorState = (): UseColorState => {
     setActiveColorKey,
     updateColor,
     commitColor,
+    setTransparentBackground,
   };
 };

@@ -49,4 +49,9 @@ export interface UseColorState {
    * カラーピッカーの操作が完了した時のコールバック
    */
   commitColor: (color: ColorResult) => void;
+
+  /**
+   * 背景色を transparent にリセットする
+   */
+  setTransparentBackground: () => void;
 }
