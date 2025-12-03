@@ -3,7 +3,7 @@ import type { ColorResult } from 'react-color';
 import type { ColorKey, RecentColorsState, UseColorState } from './UseColorStateReturn';
 
 // 最近使った色の最大数
-const MAX_RECENT_COLORS = 10;
+const MAX_RECENT_COLORS = 12;
 
 /**
  * 前景色・背景色・最近使った色を管理するカスタムフック

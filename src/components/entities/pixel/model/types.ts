@@ -11,6 +11,12 @@ export interface Pixel {
    * 状態（value: 0 or 1）
    */
   value: 0 | 1;
+
+  /**
+   * ピクセルの色
+   * ※指定がない場合はデフォルトの色が使用される
+   */
+  color?: string;
 }
 
 /**

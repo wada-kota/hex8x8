@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { useColorState } from '../model/useColorState';
+import type { UseColorState } from '../model/UseColorStateReturn';
 import type { ColorKey } from '../model/UseColorStateReturn';
 
 import { SketchPicker, type ColorResult } from 'react-color';
@@ -65,54 +65,61 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
         />
       </div>
 
+      {/* 現在の色（モバイル専用） */}
+      <div css={styles.currentColorContainer}>
+        <p css={styles.currentColorTitle}>Current Color</p>
+        <div css={styles.currentColorRow}>
+          <Sheet>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                css={styles.paletteTriggerButton}
+                style={{ backgroundColor: color }}
+              >
+                <PaletteIcon css={styles.paletteIcon} />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="bottom">
+              <SheetHeader>
+                <SheetTitle>Select Color</SheetTitle>
+                <SheetDescription>Pick a color to apply.</SheetDescription>
+              </SheetHeader>
+              <div css={styles.sheetContentWrapper}>
+                <SketchPicker
+                  styles={styles.pickerStyles}
+                  disableAlpha
+                  color={color}
+                  presetColors={[]}
+                  onChange={onColorChange}
+                  onChangeComplete={onColorChangeComplete}
+                />
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+
       {/* 最近使った色 */}
       <div css={styles.recentColorsContainer}>
-        <div css={styles.recentColorsHeader}>
-          <p css={styles.recentColorsTitle}>Recent Colors</p>
-        </div>
-
-        <div css={styles.recentColorList}>
-          <div css={styles.sheetTriggerWrapper}>
-            <Sheet>
-              <SheetTrigger asChild>
-                <button type="button" css={styles.paletteTriggerButton}>
-                  <PaletteIcon css={styles.paletteIcon} />
-                </button>
-              </SheetTrigger>
-              <SheetContent side="bottom">
-                <SheetHeader>
-                  <SheetTitle>Select Color</SheetTitle>
-                  <SheetDescription>Pick a color to apply.</SheetDescription>
-                </SheetHeader>
-                <div css={styles.sheetContentWrapper}>
-                  <SketchPicker
-                    styles={styles.pickerStyles}
-                    disableAlpha
-                    color={color}
-                    presetColors={[]}
-                    onChange={onColorChange}
-                    onChangeComplete={onColorChangeComplete}
-                  />
-                </div>
-              </SheetContent>
-            </Sheet>
+        <p css={styles.recentColorsTitle}>Recent Colors</p>
+        <div css={styles.colorsWrapper}>
+          <div css={styles.recentColorList}>
+            {recentColors.map((recentColor) => (
+              <button
+                key={recentColor}
+                type="button"
+                css={styles.recentColorButton(recentColor)}
+                onClick={() =>
+                  onColorChangeComplete({
+                    hex: recentColor,
+                    hsl: { h: 0, s: 0, l: 0 },
+                    rgb: { r: 0, g: 0, b: 0 },
+                  })
+                }
+                aria-label={`Select color ${recentColor}`}
+              />
+            ))}
           </div>
-
-          {recentColors.map((recentColor) => (
-            <button
-              key={recentColor}
-              type="button"
-              css={styles.recentColorButton(recentColor)}
-              onClick={() =>
-                onColorChangeComplete({
-                  hex: recentColor,
-                  hsl: { h: 0, s: 0, l: 0 },
-                  rgb: { r: 0, g: 0, b: 0 },
-                })
-              }
-              aria-label={`Select color ${recentColor}`}
-            />
-          ))}
         </div>
       </div>
     </div>
@@ -124,11 +131,12 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
  */
 interface Props {
   className?: string;
+  colorState: UseColorState;
 }
 
-export const ColorEditor: FC<Props> = ({ className }) => {
+export const ColorEditor: FC<Props> = ({ className, colorState }) => {
   const { activeColor, activeRecentColors, setActiveColorKey, updateColor, commitColor } =
-    useColorState();
+    colorState;
 
   const TABS: ColorKey[] = ['foreground', 'background'];
 

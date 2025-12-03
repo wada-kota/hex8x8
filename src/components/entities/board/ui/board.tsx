@@ -14,7 +14,8 @@ interface Props {
   board: BoardModel;
 
   /**
-   * ピクセルの色
+   * ピクセルの色（デフォルト）
+   * ※個別のピクセルに色が指定されていない場合に使用される
    */
   pixelColor: string;
 
@@ -57,7 +58,8 @@ export const Board: FC<Props> = ({
           key={`${pixel.coord.row}-${pixel.coord.col}`}
           coord={pixel.coord}
           value={pixel.value}
-          color={pixelColor}
+          // 個別の色が指定されていればそれを使い、なければデフォルト色（現在の選択色など）を使う
+          color={pixel.color ?? pixelColor}
           size={pixelSize}
           onClick={onPixelClick}
         />

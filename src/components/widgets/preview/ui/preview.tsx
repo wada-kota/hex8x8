@@ -17,18 +17,32 @@ interface Props {
   board: BoardModel;
 
   /**
+   * 描画色（前景色）
+   */
+  pixelColor: string;
+
+  /**
+   * 背景色
+   */
+  backgroundColor: string;
+
+  /**
    * プレビュー上のピクセルをクリックして反転される時のコールバック
    */
   onTogglePixel: (coord: Coord) => void;
 }
 
-export const Preview: FC<Props> = ({ className, board, onTogglePixel }) => {
+export const Preview: FC<Props> = ({
+  className,
+  board,
+  pixelColor,
+  backgroundColor,
+  onTogglePixel,
+}) => {
   // TODO: スケール機能を実装する
   const pixelSize = 24;
-  // TODO: カラーピッカー機能を実装する
+  // TODO: グリッド色の設定機能
   const gridColor = '#bababa';
-  const pixelColor = '#269ae2';
-  const boardColor = '#e4e4e7';
 
   return (
     <div className={className} css={styles.container}>
@@ -48,7 +62,7 @@ export const Preview: FC<Props> = ({ className, board, onTogglePixel }) => {
           board={board}
           pixelColor={pixelColor}
           pixelSize={pixelSize}
-          backgroundColor={boardColor}
+          backgroundColor={backgroundColor}
           onPixelClick={onTogglePixel}
         />
       </div>

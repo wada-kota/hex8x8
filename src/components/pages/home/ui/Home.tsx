@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import { Preview } from '@/components/widgets/preview';
 import { HexEditor } from '@/components/widgets/hex-editor';
-import { ColorEditor } from '@/components/widgets/color-editor';
+import { ColorEditor, useColorState } from '@/components/widgets/color-editor';
 
 import { useBoardState, boardToHexRows } from '@/components/widgets/board-editor';
 
@@ -23,21 +23,32 @@ export const Home: FC = () => {
     undo,
     redo,
   } = useBoardState(DEFAULT_BOARD_SIZE);
+
+  const colorState = useColorState();
   const rows = boardToHexRows(board);
 
   return (
     <div css={styles.pageContainer}>
       <div css={styles.contentWrapper}>
-        <Preview board={board} onTogglePixel={handleTogglePixel} />
+        <Preview
+          board={board}
+          // ここで渡す pixelColor はデフォルト色として使われる（colorが未設定のピクセル用）
+          // 新規に塗る際は handleTogglePixel に渡す色が使われる
+          pixelColor={colorState.colors.foreground}
+          backgroundColor={colorState.colors.background}
+          onTogglePixel={(coord) => handleTogglePixel(coord, colorState.colors.foreground)}
+        />
 
         <div css={styles.editorColumn}>
-          <ColorEditor />
+          <ColorEditor colorState={colorState} />
           <HexEditor
             rows={rows}
             canUndo={canUndo}
             canRedo={canRedo}
-            onUpdateHex={updateRowFromHex}
-            onRandomPixels={randomizePixels}
+            onUpdateHex={(rowIndex, hex) =>
+              updateRowFromHex(rowIndex, hex, colorState.colors.foreground)
+            }
+            onRandomPixels={() => randomizePixels(colorState.colors.foreground)}
             onClearPixels={clearPixels}
             onUndo={undo}
             onRedo={redo}

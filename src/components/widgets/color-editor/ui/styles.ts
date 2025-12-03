@@ -26,6 +26,27 @@ export const panelContainer = css`
   gap: 16px;
 `;
 
+export const currentColorContainer = css`
+  display: none;
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+`;
+
+export const currentColorTitle = css`
+  font-size: 0.875rem;
+  color: hsl(var(--foreground));
+  margin: 0;
+`;
+
+export const currentColorRow = css`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;
+
 export const inlinePickerWrapper = css`
   display: block;
   ${hidePickerFields}
@@ -40,22 +61,24 @@ export const recentColorsContainer = css`
   gap: 8px;
 `;
 
-export const recentColorsHeader = css`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-`;
-
 export const recentColorsTitle = css`
   font-size: 0.875rem;
   color: hsl(var(--foreground));
   margin: 0;
 `;
 
+export const colorsWrapper = css`
+  display: flex;
+  gap: 16px;
+  align-items: center;
+`;
+
 export const sheetTriggerWrapper = css`
   display: none;
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
-    display: block;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
   }
 `;
 
@@ -65,23 +88,22 @@ export const paletteTriggerButton = css`
   border-radius: 9999px;
   padding: 0;
   cursor: pointer;
-  border: 1px solid transparent;
-  background-color: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--primary));
+  color: white;
   transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
-    background-color: hsl(var(--muted));
     transform: scale(1.1);
   }
 `;
 
 export const paletteIcon = css`
-  width: 24px;
-  height: 24px;
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
 `;
 
 export const sheetContentWrapper = css`

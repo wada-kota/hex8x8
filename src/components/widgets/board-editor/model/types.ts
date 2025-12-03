@@ -18,14 +18,16 @@ export interface UseTogglePixelReturn {
   canRedo: boolean;
 
   /**
-   * 指定座標のピクセルを反転させる
+   * 指定座標のピクセルを反転（または塗る）させる
+   * @param coord 座標
+   * @param color 塗る色（省略時は黒などが使われる想定だが、呼び出し元で指定推奨）
    */
-  handleTogglePixel: (coord: Coord) => void;
+  handleTogglePixel: (coord: Coord, color: string) => void;
 
   /**
    * 1行分の16進数を受け取ってボード情報を更新する
    */
-  updateRowFromHex: (rowIndex: number, hex: string) => void;
+  updateRowFromHex: (rowIndex: number, hex: string, color: string) => void;
 
   /**
    * ピクセル状態を初期化する
@@ -35,7 +37,7 @@ export interface UseTogglePixelReturn {
   /**
    * ピクセル状態をランダムに更新する
    */
-  randomizePixels: () => void;
+  randomizePixels: (color: string) => void;
 
   /**
    * ボードの状態を元に戻す

@@ -40,8 +40,8 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
    * 指定座標のピクセルを反転させる
    */
   const handleTogglePixel = useCallback(
-    (coord: Coord) => {
-      applyChange((prev) => togglePixel(prev, coord));
+    (coord: Coord, color: string) => {
+      applyChange((prev) => togglePixel(prev, coord, color));
     },
     [applyChange],
   );
@@ -50,8 +50,24 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
    * 1行分の16進数を受け取ってボード情報を更新する
    * ※入力確定時に使用する
    */
-  const updateRowFromHex = useCallback((rowIndex: number, hex: string) => {
-    applyChange((prev) => hexRowToBoard(prev, rowIndex, hex));
+  const updateRowFromHex = useCallback((rowIndex: number, hex: string, color: string) => {
+    applyChange((prev) => {
+      // まずはHEXからボード状態を更新（この時点では色は考慮されない可能性がある）
+      const updatedBoard = hexRowToBoard(prev, rowIndex, hex);
+
+      // 更新された行のピクセルに対して、ONのものには色を設定する
+      updatedBoard.pixels[rowIndex] = updatedBoard.pixels[rowIndex].map((pixel) => {
+        if (pixel.value === 1) {
+          // 既に色が設定されている場合は維持すべきかもしれないが、
+          // Hex入力での上書き更新という文脈では「現在の色で塗る」方が直感的
+          return { ...pixel, color };
+        }
+        // OFFの場合は色は不要（あるいはundefined）
+        return { ...pixel, color: undefined };
+      });
+
+      return updatedBoard;
+    });
   }, []);
 
   /**
@@ -83,28 +99,34 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
   /**
    * ピクセルの状態をランダムに更新する
    */
-  const randomizePixels = useCallback(() => {
-    applyChange((prev) => {
-      const size = prev.size;
-      const newBoard = structuredClone(prev);
+  const randomizePixels = useCallback(
+    (color: string) => {
+      applyChange((prev) => {
+        const size = prev.size;
+        const newBoard = structuredClone(prev);
 
-      for (let row = 0; row < size; row++) {
-        // sizeビット分のランダム値を表す16進数を生成（例: size=8 → "A5"）
-        const hex = randomHexForSize(size);
-        // hexをsizeビットの2進数文字列に変換し、配列[0/1]に変換
-        const bits = [...parseInt(hex, 16).toString(2).padStart(size, '0')].map((b) =>
-          b === '1' ? 1 : 0,
-        );
+        for (let row = 0; row < size; row++) {
+          // sizeビット分のランダム値を表す16進数を生成（例: size=8 → "A5"）
+          const hex = randomHexForSize(size);
+          // hexをsizeビットの2進数文字列に変換し、配列[0/1]に変換
+          const bits = [...parseInt(hex, 16).toString(2).padStart(size, '0')].map((b) =>
+            b === '1' ? 1 : 0,
+          );
 
-        // 各行のピクセルを更新
-        for (let col = 0; col < size; col++) {
-          newBoard.pixels[row][col].value = bits[col];
+          // 各行のピクセルを更新
+          for (let col = 0; col < size; col++) {
+            const newVal = bits[col] as 0 | 1;
+            newBoard.pixels[row][col].value = newVal;
+            // ランダム生成時にONになったピクセルには色を設定する
+            newBoard.pixels[row][col].color = newVal === 1 ? color : undefined;
+          }
         }
-      }
 
-      return newBoard;
-    });
-  }, [applyChange]);
+        return newBoard;
+      });
+    },
+    [applyChange],
+  );
 
   /**
    * ボードの状態を元に戻す
