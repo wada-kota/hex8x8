@@ -4,7 +4,19 @@ import { useColorState } from '../model/useColorState';
 import type { ColorKey } from '../model/UseColorStateReturn';
 
 import { SketchPicker, type ColorResult } from 'react-color';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/shared/ui';
+import { PaletteIcon } from 'lucide-react';
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from '@/components/shared/ui';
 
 import * as styles from './styles';
 
@@ -42,24 +54,54 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
   return (
     <div css={styles.panelContainer}>
       {/* カラーピッカー本体 */}
-      <SketchPicker
-        styles={styles.pickerStyles}
-        disableAlpha
-        color={color}
-        presetColors={[]}
-        onChange={onColorChange}
-        onChangeComplete={onColorChangeComplete}
-      />
+      <div css={styles.inlinePickerWrapper}>
+        <SketchPicker
+          styles={styles.pickerStyles}
+          disableAlpha
+          color={color}
+          presetColors={[]}
+          onChange={onColorChange}
+          onChangeComplete={onColorChangeComplete}
+        />
+      </div>
 
       {/* 最近使った色 */}
       <div css={styles.recentColorsContainer}>
-        <p className="text-foreground text-sm">Recent Colors</p>
+        <div css={styles.recentColorsHeader}>
+          <p css={styles.recentColorsTitle}>Recent Colors</p>
+        </div>
+
         <div css={styles.recentColorList}>
+          <div css={styles.sheetTriggerWrapper}>
+            <Sheet>
+              <SheetTrigger asChild>
+                <button type="button" css={styles.paletteTriggerButton}>
+                  <PaletteIcon css={styles.paletteIcon} />
+                </button>
+              </SheetTrigger>
+              <SheetContent side="bottom">
+                <SheetHeader>
+                  <SheetTitle>Select Color</SheetTitle>
+                  <SheetDescription>Pick a color to apply.</SheetDescription>
+                </SheetHeader>
+                <div css={styles.sheetContentWrapper}>
+                  <SketchPicker
+                    styles={styles.pickerStyles}
+                    disableAlpha
+                    color={color}
+                    presetColors={[]}
+                    onChange={onColorChange}
+                    onChangeComplete={onColorChangeComplete}
+                  />
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+
           {recentColors.map((recentColor) => (
             <button
               key={recentColor}
               type="button"
-              className="hover:scale-110 transition-transform"
               css={styles.recentColorButton(recentColor)}
               onClick={() =>
                 onColorChangeComplete({
@@ -92,12 +134,13 @@ export const ColorEditor: FC<Props> = ({ className }) => {
 
   return (
     <Tabs
-      className={`bg-background rounded-lg border p-4 ${className ?? ''}`}
+      className={className}
+      css={styles.editorContainer}
       defaultValue="foreground"
       onValueChange={(val) => setActiveColorKey(val as ColorKey)}
     >
       {/* 前景色・背景色の切り替えタブ */}
-      <TabsList className="w-full border-b">
+      <TabsList css={styles.tabsList}>
         <TabsTrigger variant="underline" value="foreground">
           foreground
         </TabsTrigger>
@@ -108,7 +151,7 @@ export const ColorEditor: FC<Props> = ({ className }) => {
 
       {/* カラー選択 */}
       {TABS.map((key) => (
-        <TabsContent key={key} className="mt-4" value={key}>
+        <TabsContent key={key} css={styles.tabsContent} value={key}>
           <ColorPickerPanel
             color={activeColor}
             recentColors={activeRecentColors}
