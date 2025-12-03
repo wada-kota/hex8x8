@@ -6,20 +6,7 @@ import type { ColorKey } from '../model/UseColorStateReturn';
 import { SketchPicker, type ColorResult } from 'react-color';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/shared/ui';
 
-/**
- * react-color (SketchPicker) 用のスタイル定義
- */
-const PICKER_STYLES = {
-  default: {
-    picker: {
-      width: '100%',
-      padding: '0',
-      backgroundColor: 'transparent',
-      borderRadius: '8px',
-      boxShadow: 'none',
-    },
-  },
-};
+import * as styles from './styles';
 
 /**
  * 共通部分
@@ -53,10 +40,10 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
   onColorChangeComplete,
 }) => {
   return (
-    <div className="flex flex-col gap-4">
+    <div css={styles.panelContainer}>
       {/* カラーピッカー本体 */}
       <SketchPicker
-        styles={PICKER_STYLES}
+        styles={styles.pickerStyles}
         disableAlpha
         color={color}
         presetColors={[]}
@@ -65,15 +52,15 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
       />
 
       {/* 最近使った色 */}
-      <div className="flex flex-col gap-2">
+      <div css={styles.recentColorsContainer}>
         <p className="text-foreground text-sm">Recent Colors</p>
-        <div className="flex gap-6 h-5">
+        <div css={styles.recentColorList}>
           {recentColors.map((recentColor) => (
             <button
               key={recentColor}
               type="button"
-              className="w-5 h-5 rounded-full cursor-pointer border border-transparent hover:scale-110 transition-transform"
-              style={{ backgroundColor: recentColor }}
+              className="hover:scale-110 transition-transform"
+              css={styles.recentColorButton(recentColor)}
               onClick={() =>
                 onColorChangeComplete({
                   hex: recentColor,
