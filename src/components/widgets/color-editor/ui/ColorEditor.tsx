@@ -43,6 +43,12 @@ interface ColorPanelProps {
    * カラーピッカーの操作が完了した時のコールバック
    */
   onColorChangeComplete: (color: ColorResult) => void;
+
+  /**
+   * 背景色を transparent にする（background タブ専用）
+   */
+  isBackground: boolean;
+  onSetTransparent: () => void;
 }
 
 const ColorPickerPanel: FC<ColorPanelProps> = ({
@@ -50,7 +56,11 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
   recentColors,
   onColorChange,
   onColorChangeComplete,
+  isBackground,
+  onSetTransparent,
 }) => {
+  const pickerColor = color === 'transparent' ? '#FFFFFF' : color;
+
   return (
     <div css={styles.panelContainer}>
       {/* カラーピッカー本体 */}
@@ -58,7 +68,7 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
         <SketchPicker
           styles={styles.pickerStyles}
           disableAlpha
-          color={color}
+          color={pickerColor}
           presetColors={[]}
           onChange={onColorChange}
           onChangeComplete={onColorChangeComplete}
@@ -74,7 +84,7 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
               <button
                 type="button"
                 css={styles.paletteTriggerButton}
-                style={{ backgroundColor: color }}
+                style={{ backgroundColor: pickerColor }}
               >
                 <PaletteIcon css={styles.paletteIcon} />
               </button>
@@ -88,7 +98,7 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
                 <SketchPicker
                   styles={styles.pickerStyles}
                   disableAlpha
-                  color={color}
+                  color={pickerColor}
                   presetColors={[]}
                   onChange={onColorChange}
                   onChangeComplete={onColorChangeComplete}
@@ -104,6 +114,14 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
         <p css={styles.recentColorsTitle}>Recent Colors</p>
         <div css={styles.colorsWrapper}>
           <div css={styles.recentColorList}>
+            {isBackground && (
+              <button
+                type="button"
+                css={styles.transparentColorButton}
+                onClick={onSetTransparent}
+                aria-label="Set transparent background"
+              />
+            )}
             {recentColors.map((recentColor) => (
               <button
                 key={recentColor}
@@ -135,8 +153,15 @@ interface Props {
 }
 
 export const ColorEditor: FC<Props> = ({ className, colorState }) => {
-  const { activeColor, activeRecentColors, setActiveColorKey, updateColor, commitColor } =
-    colorState;
+  const {
+    activeColor,
+    activeRecentColors,
+    activeColorKey,
+    setActiveColorKey,
+    updateColor,
+    commitColor,
+    setTransparentBackground,
+  } = colorState;
 
   const TABS: ColorKey[] = ['foreground', 'background'];
 
@@ -165,6 +190,8 @@ export const ColorEditor: FC<Props> = ({ className, colorState }) => {
             recentColors={activeRecentColors}
             onColorChange={updateColor}
             onColorChangeComplete={commitColor}
+            isBackground={key === 'background' && activeColorKey === 'background'}
+            onSetTransparent={setTransparentBackground}
           />
         </TabsContent>
       ))}
