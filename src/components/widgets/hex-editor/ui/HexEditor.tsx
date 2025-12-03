@@ -4,6 +4,8 @@ import { HexRowInput } from '@/components/features/hex-row-input';
 import { Button } from '@/components/shared/ui';
 import { Icon } from '@/components/shared/ui';
 
+import * as styles from './styles';
+
 interface Props {
   className?: string;
 
@@ -59,16 +61,7 @@ export const HexEditor: FC<Props> = ({
   }, []);
 
   return (
-    <div
-      className={className}
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-end',
-        gap: '24px',
-        minWidth: '300px',
-      }}
-    >
+    <div className={className} css={styles.container}>
       {/* Undo・Redo */}
       <div>
         <Button variant="ghost" size="icon" disabled={!canUndo} onClick={onUndo}>
@@ -80,7 +73,7 @@ export const HexEditor: FC<Props> = ({
       </div>
 
       {/* ランダム生成・リセット */}
-      <div style={{ display: 'flex', gap: '16px' }}>
+      <div css={styles.actionsContainer}>
         <Button variant="secondary" onClick={onRandomPixels}>
           <Icon icon="dice" />
           ランダム生成
@@ -92,7 +85,7 @@ export const HexEditor: FC<Props> = ({
       </div>
 
       {/* Hex 入力欄 */}
-      <div className="grid grid-cols-2 gap-x-4 gap-y-2 min-w-[300px]">
+      <div className="min-w-[300px]" css={styles.inputGrid}>
         {rows.map((normalized, rowIndex) => (
           <HexRowInput
             key={rowIndex}

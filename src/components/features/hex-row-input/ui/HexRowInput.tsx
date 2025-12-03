@@ -4,6 +4,7 @@ import { Input } from '@/components/shared/ui/input';
 import { cn } from '@/components/shared/lib/utils';
 
 import { useHexRowInput } from '../model/useHexRowInput';
+import * as styles from './styles';
 
 interface Props {
   /**
@@ -31,11 +32,8 @@ export const HexRowInput: FC<Props> = ({ index, normalizedValue, onChangeNormali
   });
 
   return (
-    <div className="flex items-center gap-2">
-      <span
-        className="w-4 text-sm text-muted-foreground text-right"
-        style={{ display: 'block', padding: '12px 16px' }}
-      >
+    <div css={styles.container}>
+      <span className="text-muted-foreground" css={styles.indexLabel}>
         {index + 1}
       </span>
       <Input

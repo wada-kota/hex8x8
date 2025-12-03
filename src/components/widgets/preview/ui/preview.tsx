@@ -6,6 +6,8 @@ import { Board } from '@/components/entities/board';
 import { type BoardModel } from '@/components/entities/board';
 import { type Coord } from '@/components/entities/pixel';
 
+import * as styles from './styles';
+
 interface Props {
   className?: string;
 
@@ -29,27 +31,18 @@ export const Preview: FC<Props> = ({ className, board, onTogglePixel }) => {
   const boardColor = '#e4e4e7';
 
   return (
-    <div className={className} style={{ display: 'flex' }}>
+    <div className={className} css={styles.container}>
       {/* 行番号 */}
-      <div className="flex flex-col justify-center mr-2 text-gray-500 text-sm leading-none">
+      <div className="text-gray-500 text-sm leading-none" css={styles.indexColumn}>
         {Array.from({ length: board.size }, (_, i) => (
-          <span
-            key={`line-${i}`}
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              width: `${pixelSize}px`,
-              height: `${pixelSize}px`,
-            }}
-          >
+          <span key={`line-${i}`} css={styles.indexItem(pixelSize)}>
             {i + 1}
           </span>
         ))}
       </div>
 
       {/* 盤面 */}
-      <div className="w-fit relative">
+      <div className="w-fit relative" css={styles.boardContainer}>
         <Grid color={gridColor} />
         <Board
           board={board}
