@@ -70,7 +70,8 @@ export const recentColorsTitle = css`
 export const colorsWrapper = css`
   display: flex;
   gap: 16px;
-  align-items: center;
+  align-items: flex-start;
+  min-height: 64px;
 `;
 
 export const sheetTriggerWrapper = css`
@@ -119,7 +120,7 @@ export const sheetContentWrapper = css`
 export const recentColorList = css`
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 16px 24px;
   align-items: center;
 `;
 

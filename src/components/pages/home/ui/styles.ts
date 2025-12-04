@@ -5,12 +5,13 @@ export const pageContainer = css`
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 32px;
+  gap: 48px;
   width: 100%;
+  padding: 24px;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     flex-direction: column;
-    padding-bottom: 120px; /* 下部固定ボタンエリアの高さ分の余白 */
+    padding-bottom: 150px; /* 下部固定ボタンエリアの高さ分の余白 */
   }
 `;
 
