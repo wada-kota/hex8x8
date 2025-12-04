@@ -57,7 +57,7 @@ export const Preview: FC<Props> = ({
 
       {/* 盤面 */}
       <div className="w-fit relative" css={styles.boardContainer}>
-        <Grid color={gridColor} />
+        <Grid color={gridColor} boardSize={board.size} pixelSize={pixelSize} />
         <Board
           board={board}
           pixelColor={pixelColor}

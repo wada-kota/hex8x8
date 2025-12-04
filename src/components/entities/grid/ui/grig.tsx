@@ -54,6 +54,16 @@ export const Grid: FC<Props> = ({
       width={totalSize}
       height={totalSize}
     >
+      {/* 外枠 */}
+      <rect
+        x={0}
+        y={0}
+        width={totalSize}
+        height={totalSize}
+        fill="none"
+        stroke={color}
+        strokeWidth={2}
+      />
       {[...verticalLines, ...horizontalLines]}
     </svg>
   );
