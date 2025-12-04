@@ -88,6 +88,17 @@ export const operationButtons = css`
   gap: 8px;
 `;
 
+export const sectionTitle = css`
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #555;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;
+
 export const hexEditorWrapper = css`
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     order: 3;

@@ -85,6 +85,10 @@ export const Home: FC = () => {
 
         {/* ヘキサエディタ */}
         <div css={styles.hexEditorWrapper}>
+          <h3 css={styles.sectionTitle}>
+            <Icon icon="code" size={18} />
+            HEX Editor
+          </h3>
           <HexEditor
             rows={rows}
             onUpdateHex={(rowIndex, hex) =>
@@ -95,6 +99,10 @@ export const Home: FC = () => {
 
         {/* カラーエディタ */}
         <div css={styles.colorEditorWrapper}>
+          <h3 css={styles.sectionTitle}>
+            <Icon icon="palette" size={16} />
+            Color Palette
+          </h3>
           <ColorEditor colorState={colorState} />
         </div>
       </div>
