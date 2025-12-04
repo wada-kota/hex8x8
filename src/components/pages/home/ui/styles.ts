@@ -9,10 +9,12 @@ export const pageContainer = css`
   width: 100%;
   padding: 24px;
   justify-content: center;
+  align-items: center;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     display: flex;
     flex-direction: column;
+    gap: 20px;
     padding-bottom: 150px; /* 下部固定ボタンエリアの高さ分の余白 */
   }
 `;
@@ -26,6 +28,10 @@ export const title = css`
   color: var(--foreground);
   align-self: start;
   text-align: center;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    align-self: center;
+  }
 `;
 
 export const previewColumn = css`
@@ -45,9 +51,10 @@ export const previewColumn = css`
   align-self: stretch;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    max-width: 100%;
+    padding: 0;
     background-color: transparent;
     border: none;
-    max-width: 100%;
   }
 `;
 
