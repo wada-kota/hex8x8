@@ -41,19 +41,6 @@ export const Home: FC = () => {
           onTogglePixel={(coord) => handleTogglePixel(coord, colorState.colors.foreground)}
         />
 
-        <div css={styles.buttonContainer}>
-          <Button size="lg">
-            <Icon icon="download" />
-            Download PNG
-          </Button>
-          <Button variant="secondary" size="lg">
-            <Icon icon="share" />
-            Share on X (Twitter)
-          </Button>
-        </div>
-      </div>
-
-      <div css={styles.editorColumn}>
         {/* アクションボタン */}
         <div css={styles.actionsContainer}>
           {/* Undo・Redo */}
@@ -83,6 +70,19 @@ export const Home: FC = () => {
           </div>
         </div>
 
+        <div css={styles.buttonContainer}>
+          <Button size="lg">
+            <Icon icon="download" />
+            Download PNG
+          </Button>
+          <Button variant="secondary" size="lg">
+            <Icon icon="share" />
+            Share on X (Twitter)
+          </Button>
+        </div>
+      </div>
+
+      <div css={styles.editorColumn}>
         {/* ヘキサエディタ */}
         <div css={styles.hexEditorWrapper}>
           <h3 css={styles.sectionTitle}>
