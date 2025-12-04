@@ -1,4 +1,5 @@
 import {
+  CodeIcon,
   Dice5Icon,
   DownloadIcon,
   PaletteIcon,
@@ -10,6 +11,7 @@ import {
 } from 'lucide-react';
 
 export const icons = {
+  code: CodeIcon,
   dice: Dice5Icon,
   download: DownloadIcon,
   palette: PaletteIcon,
