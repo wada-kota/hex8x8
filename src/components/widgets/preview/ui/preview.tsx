@@ -75,7 +75,9 @@ export const Preview: FC<Props> = ({
     resizeObserver.observe(indexColumn);
 
     return () => {
-      resizeObserver.disconnect();
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
     };
   }, [board.size]);
 
