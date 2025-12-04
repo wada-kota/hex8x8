@@ -11,4 +11,11 @@ type Story = StoryObj<typeof Home>;
 
 export const Default: Story = {
   args: {},
+  render: () => {
+    return (
+      <div style={{ width: '100svw' }}>
+        <Home />
+      </div>
+    );
+  },
 };
