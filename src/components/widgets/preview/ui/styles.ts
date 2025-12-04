@@ -4,12 +4,12 @@ export const container = css`
   display: flex;
   width: 100%;
   height: 100%;
+  align-items: flex-start;
 `;
 
 export const indexColumn = css`
   display: flex;
   flex-direction: column;
-  justify-content: center;
   margin-right: 8px;
 `;
 
