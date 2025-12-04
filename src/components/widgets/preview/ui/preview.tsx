@@ -57,14 +57,24 @@ export const Preview: FC<Props> = ({
 
       {/* 盤面 */}
       <div className="w-fit relative" css={styles.boardContainer}>
-        <Grid color={gridColor} boardSize={board.size} pixelSize={pixelSize} />
-        <Board
-          board={board}
-          pixelColor={pixelColor}
-          pixelSize={pixelSize}
-          backgroundColor={backgroundColor}
-          onPixelClick={onTogglePixel}
-        />
+        {/* 透明背景レイヤー（最下層） */}
+        <div css={styles.transparentBackground(board.size, pixelSize)} />
+
+        {/* 背景レイヤー（中間層、ピクセル含む） */}
+        <div css={styles.boardLayer}>
+          <Board
+            board={board}
+            pixelColor={pixelColor}
+            pixelSize={pixelSize}
+            backgroundColor={backgroundColor}
+            onPixelClick={onTogglePixel}
+          />
+        </div>
+
+        {/* グリッドレイヤー（最上層） */}
+        <div css={styles.gridLayer}>
+          <Grid color={gridColor} boardSize={board.size} pixelSize={pixelSize} />
+        </div>
       </div>
     </div>
   );
