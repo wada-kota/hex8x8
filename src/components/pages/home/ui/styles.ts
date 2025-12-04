@@ -2,36 +2,52 @@ import { css } from '@emotion/react';
 import { MEDIA_QUERY } from '@/components/shared/config/constants';
 
 export const pageContainer = css`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 648px) minmax(0, 380px);
+  grid-template-rows: auto 1fr;
+  gap: 24px 48px;
   width: 100%;
   padding: 24px;
+  justify-content: center;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    display: flex;
     flex-direction: column;
     padding-bottom: 150px; /* 下部固定ボタンエリアの高さ分の余白 */
   }
 `;
 
+export const title = css`
+  grid-row: 1;
+  grid-column: 1;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--foreground);
+  align-self: start;
+  text-align: center;
+`;
+
 export const previewColumn = css`
+  grid-row: 2;
+  grid-column: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 24px;
-  max-width: 648px;
   width: 100%;
-  height: 100%;
+  max-width: 648px;
   padding: 24px 48px;
   background-color: #fafafa;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
+  align-self: stretch;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     background-color: transparent;
     border: none;
+    max-width: 100%;
   }
 `;
 
@@ -60,14 +76,16 @@ export const buttonContainer = css`
 `;
 
 export const editorColumn = css`
+  grid-row: 1 / 3;
+  grid-column: 2;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 380px;
   padding: 24px;
   background-color: #fafafa;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
+  align-self: stretch;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     max-width: 100%;
@@ -101,7 +119,7 @@ export const sectionTitle = css`
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
-  color: #555;
+  color: var(--foreground);
   margin-bottom: 12px;
   display: flex;
   align-items: center;
