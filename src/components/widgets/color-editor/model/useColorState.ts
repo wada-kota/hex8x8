@@ -16,6 +16,11 @@ export const useColorState = (): UseColorState => {
     foreground: '#000000',
     background: 'transparent',
   });
+  // HSL情報を保持するための詳細ステート
+  const [colorDetails, setColorDetails] = useState<Record<ColorKey, ColorResult | undefined>>({
+    foreground: undefined,
+    background: undefined,
+  });
   // 最近使った色リスト
   const [recentColors, setRecentColors] = useState<RecentColorsState>({
     foreground: [],
@@ -24,6 +29,10 @@ export const useColorState = (): UseColorState => {
 
   // 現在選択されている色
   const activeColor = useMemo(() => colors[activeColorKey], [colors, activeColorKey]);
+  const activeColorDetail = useMemo(
+    () => colorDetails[activeColorKey],
+    [colorDetails, activeColorKey],
+  );
   const activeRecentColors = useMemo(
     () => recentColors[activeColorKey],
     [recentColors, activeColorKey],
@@ -38,6 +47,11 @@ export const useColorState = (): UseColorState => {
       setColors((prev) => ({
         ...prev,
         [activeColorKey]: newHex,
+      }));
+      // 詳細情報も保存（HSLを維持するため）
+      setColorDetails((prev) => ({
+        ...prev,
+        [activeColorKey]: color,
       }));
     },
     [activeColorKey],
@@ -54,6 +68,10 @@ export const useColorState = (): UseColorState => {
       setColors((prev) => ({
         ...prev,
         [activeColorKey]: newHex,
+      }));
+      setColorDetails((prev) => ({
+        ...prev,
+        [activeColorKey]: color,
       }));
 
       // 履歴に追加
@@ -82,6 +100,10 @@ export const useColorState = (): UseColorState => {
       ...prev,
       background: 'transparent',
     }));
+    setColorDetails((prev) => ({
+      ...prev,
+      background: undefined,
+    }));
   }, []);
 
   return {
@@ -90,6 +112,7 @@ export const useColorState = (): UseColorState => {
     recentColors,
     activeColor,
     activeRecentColors,
+    activeColorDetail,
     setActiveColorKey,
     updateColor,
     commitColor,

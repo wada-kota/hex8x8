@@ -17,7 +17,15 @@ export const Default: Story = {
   args: {},
   render: () => {
     const { board, handleTogglePixel } = useBoardState(DEFAULT_BOARD_SIZE);
+    const defaultColor = '#000000';
 
-    return <Preview board={board} onTogglePixel={handleTogglePixel} />;
+    return (
+      <Preview
+        board={board}
+        pixelColor={defaultColor}
+        backgroundColor="transparent"
+        onTogglePixel={(coord) => handleTogglePixel(coord, defaultColor)}
+      />
+    );
   },
 };

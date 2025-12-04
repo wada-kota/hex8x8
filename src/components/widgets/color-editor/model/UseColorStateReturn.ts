@@ -36,6 +36,11 @@ export interface UseColorState {
   activeRecentColors: string[];
 
   /**
+   * 選択されている色の詳細情報（HSLなどを含む）
+   */
+  activeColorDetail?: ColorResult;
+
+  /**
    * 色キーを変更した時のコールバック
    */
   setActiveColorKey: Dispatch<SetStateAction<ColorKey>>;

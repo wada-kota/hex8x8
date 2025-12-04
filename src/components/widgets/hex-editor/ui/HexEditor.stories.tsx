@@ -14,20 +14,14 @@ type Story = StoryObj<typeof HexEditor>;
 
 export const Default: Story = {
   render: () => {
-    const { board, canUndo, canRedo, updateRowFromHex, randomizePixels, clearPixels, undo, redo } =
-      useBoardState(DEFAULT_BOARD_SIZE);
+    const { board, updateRowFromHex } = useBoardState(DEFAULT_BOARD_SIZE);
     const rows = boardToHexRows(board);
+    const defaultColor = '#000000';
 
     return (
       <HexEditor
         rows={rows}
-        canUndo={canUndo}
-        canRedo={canRedo}
-        onUpdateHex={updateRowFromHex}
-        onRandomPixels={randomizePixels}
-        onClearPixels={clearPixels}
-        onUndo={undo}
-        onRedo={redo}
+        onUpdateHex={(rowIndex, hex) => updateRowFromHex(rowIndex, hex, defaultColor)}
       />
     );
   },

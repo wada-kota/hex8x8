@@ -30,6 +30,11 @@ interface ColorPanelProps {
   color: string;
 
   /**
+   * カラー詳細情報（HSLなどを含む）
+   */
+  colorDetail?: ColorResult;
+
+  /**
    * 最近使った色の履歴リスト
    */
   recentColors: string[];
@@ -53,13 +58,17 @@ interface ColorPanelProps {
 
 const ColorPickerPanel: FC<ColorPanelProps> = ({
   color,
+  colorDetail,
   recentColors,
   onColorChange,
   onColorChangeComplete,
   isBackground,
   onSetTransparent,
 }) => {
-  const pickerColor = color === 'transparent' ? '#FFFFFF' : color;
+  // 詳細情報（HSL）がある場合はそれを優先、なければHEX文字列を使用
+  const pickerColor = colorDetail?.hsl || (color === 'transparent' ? '#FFFFFF' : color);
+  // backgroundColor用には文字列が必要
+  const backgroundColorHex = colorDetail?.hex || (color === 'transparent' ? '#FFFFFF' : color);
 
   return (
     <div css={styles.panelContainer}>
@@ -84,7 +93,7 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
               <button
                 type="button"
                 css={styles.paletteTriggerButton}
-                style={{ backgroundColor: pickerColor }}
+                style={{ backgroundColor: backgroundColorHex }}
               >
                 <PaletteIcon css={styles.paletteIcon} />
               </button>
@@ -155,6 +164,7 @@ interface Props {
 export const ColorEditor: FC<Props> = ({ className, colorState }) => {
   const {
     activeColor,
+    activeColorDetail,
     activeRecentColors,
     activeColorKey,
     setActiveColorKey,
@@ -187,6 +197,7 @@ export const ColorEditor: FC<Props> = ({ className, colorState }) => {
         <TabsContent key={key} css={styles.tabsContent} value={key}>
           <ColorPickerPanel
             color={activeColor}
+            colorDetail={activeColorDetail}
             recentColors={activeRecentColors}
             onColorChange={updateColor}
             onColorChangeComplete={commitColor}
