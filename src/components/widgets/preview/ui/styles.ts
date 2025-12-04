@@ -24,3 +24,33 @@ export const boardContainer = css`
   position: relative;
   width: fit-content;
 `;
+
+export const transparentBackground = (boardSize: number, pixelSize: number) => css`
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: ${boardSize * pixelSize + 16}px;
+  height: ${boardSize * pixelSize + 16}px;
+  background-image:
+    linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%, #e5e7eb),
+    linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%, #e5e7eb);
+  background-size: 8px 8px;
+  background-position:
+    0 0,
+    4px 4px;
+  background-color: transparent;
+  pointer-events: none;
+  z-index: 0;
+`;
+
+export const boardLayer = css`
+  position: relative;
+  z-index: 1;
+`;
+
+export const gridLayer = css`
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+`;
