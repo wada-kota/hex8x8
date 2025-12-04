@@ -72,13 +72,13 @@ export const Home: FC = () => {
         </div>
 
         <div css={styles.buttonContainer}>
-          <Button size="lg">
+          <Button css={styles.button}>
             <Icon icon="download" />
             Download PNG
           </Button>
-          <Button variant="secondary" size="lg">
+          <Button variant="secondary" css={styles.button}>
             <Icon icon="share" />
-            Share on X (Twitter)
+            Share on X
           </Button>
         </div>
       </div>
