@@ -10,6 +10,9 @@ export const pickerStyles = {
       borderRadius: '8px',
       boxShadow: 'none',
     },
+    saturation: {
+      paddingBottom: '40%',
+    },
   },
 };
 
