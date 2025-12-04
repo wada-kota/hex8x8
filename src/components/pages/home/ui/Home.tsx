@@ -37,9 +37,9 @@ export const Home: FC = () => {
           board={board}
           // ここで渡す pixelColor はデフォルト色として使われる（colorが未設定のピクセル用）
           // 新規に塗る際は handleTogglePixel に渡す色が使われる
-          pixelColor={colorState.colors.foreground}
+          pixelColor={colorState.colors.pixel}
           backgroundColor={colorState.colors.background}
-          onTogglePixel={(coord) => handleTogglePixel(coord, colorState.colors.foreground)}
+          onTogglePixel={(coord) => handleTogglePixel(coord, colorState.colors.pixel)}
         />
 
         {/* アクションボタン */}
@@ -59,7 +59,7 @@ export const Home: FC = () => {
             <Button
               variant="secondary"
               size="sm"
-              onClick={() => randomizePixels(colorState.colors.foreground)}
+              onClick={() => randomizePixels(colorState.colors.pixel)}
             >
               <Icon icon="dice" />
               ランダム生成
@@ -93,7 +93,7 @@ export const Home: FC = () => {
           <HexEditor
             rows={rows}
             onUpdateHex={(rowIndex, hex) =>
-              updateRowFromHex(rowIndex, hex, colorState.colors.foreground)
+              updateRowFromHex(rowIndex, hex, colorState.colors.pixel)
             }
           />
         </div>

@@ -1,21 +1,21 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { ColorResult } from 'react-color';
 
-export type ColorKey = 'foreground' | 'background';
+export type ColorKey = 'pixel' | 'background';
 export type RecentColorsState = Record<ColorKey, string[]>;
 
 export interface UseColorState {
   /**
-   * 前景色と背景色のカラーコード .e.g #123456
+   * ピクセル色と背景色のカラーコード .e.g #123456
    */
   colors: {
-    foreground: string;
+    pixel: string;
     background: string;
   };
 
   /**
    * 選択されている色キー
-   * - foreground
+   * - pixel
    * - background
    */
   activeColorKey: ColorKey;

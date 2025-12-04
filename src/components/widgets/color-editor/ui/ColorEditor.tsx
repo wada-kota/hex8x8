@@ -173,19 +173,19 @@ export const ColorEditor: FC<Props> = ({ className, colorState }) => {
     setTransparentBackground,
   } = colorState;
 
-  const TABS: ColorKey[] = ['foreground', 'background'];
+  const TABS: ColorKey[] = ['pixel', 'background'];
 
   return (
     <Tabs
       className={className}
       css={styles.editorContainer}
-      defaultValue="foreground"
+      defaultValue="pixel"
       onValueChange={(val) => setActiveColorKey(val as ColorKey)}
     >
-      {/* 前景色・背景色の切り替えタブ */}
+      {/* ピクセル色・背景色の切り替えタブ */}
       <TabsList css={styles.tabsList}>
-        <TabsTrigger variant="underline" value="foreground">
-          foreground
+        <TabsTrigger variant="underline" value="pixel">
+          pixel
         </TabsTrigger>
         <TabsTrigger variant="underline" value="background">
           background
