@@ -62,11 +62,11 @@ export const Home: FC = () => {
               onClick={() => randomizePixels(colorState.colors.pixel)}
             >
               <Icon icon="dice" />
-              ランダム生成
+              Randomize
             </Button>
             <Button variant="destructive" size="sm" onClick={clearPixels}>
               <Icon icon="trash" />
-              全消去
+              Clear
             </Button>
           </div>
         </div>
