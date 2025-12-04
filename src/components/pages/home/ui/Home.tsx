@@ -54,19 +54,49 @@ export const Home: FC = () => {
       </div>
 
       <div css={styles.editorColumn}>
-        <HexEditor
-          rows={rows}
-          canUndo={canUndo}
-          canRedo={canRedo}
-          onUpdateHex={(rowIndex, hex) =>
-            updateRowFromHex(rowIndex, hex, colorState.colors.foreground)
-          }
-          onRandomPixels={() => randomizePixels(colorState.colors.foreground)}
-          onClearPixels={clearPixels}
-          onUndo={undo}
-          onRedo={redo}
-        />
-        <ColorEditor colorState={colorState} />
+        {/* アクションボタン */}
+        <div css={styles.actionsContainer}>
+          {/* Undo・Redo */}
+          <div css={styles.undoRedoButtons}>
+            <Button variant="ghost" size="icon-sm" disabled={!canUndo} onClick={undo}>
+              <Icon icon="undo" />
+            </Button>
+            <Button variant="ghost" size="icon-sm" disabled={!canRedo} onClick={redo}>
+              <Icon icon="redo" />
+            </Button>
+          </div>
+
+          {/* ランダム生成・リセット */}
+          <div css={styles.operationButtons}>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => randomizePixels(colorState.colors.foreground)}
+            >
+              <Icon icon="dice" />
+              ランダム生成
+            </Button>
+            <Button variant="destructive" size="sm" onClick={clearPixels}>
+              <Icon icon="trash" />
+              全消去
+            </Button>
+          </div>
+        </div>
+
+        {/* ヘキサエディタ */}
+        <div css={styles.hexEditorWrapper}>
+          <HexEditor
+            rows={rows}
+            onUpdateHex={(rowIndex, hex) =>
+              updateRowFromHex(rowIndex, hex, colorState.colors.foreground)
+            }
+          />
+        </div>
+
+        {/* カラーエディタ */}
+        <div css={styles.colorEditorWrapper}>
+          <ColorEditor colorState={colorState} />
+        </div>
       </div>
     </div>
   );

@@ -61,15 +61,41 @@ export const editorColumn = css`
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 348px;
+  max-width: 380px;
   padding: 24px;
   background-color: #fafafa;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
-    flex-direction: column-reverse;
     max-width: 100%;
     padding: 16px;
+  }
+`;
+
+export const actionsContainer = css`
+  display: flex;
+  justify-content: space-between;
+`;
+
+export const undoRedoButtons = css`
+  display: flex;
+  gap: 8px;
+`;
+
+export const operationButtons = css`
+  display: flex;
+  gap: 8px;
+`;
+
+export const hexEditorWrapper = css`
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    order: 3;
+  }
+`;
+
+export const colorEditorWrapper = css`
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    order: 2;
   }
 `;
