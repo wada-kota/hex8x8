@@ -1,9 +1,7 @@
+import { Home } from '@/components/pages/home/ui/Home';
+
 function App() {
-  return (
-    <div>
-      <p className="text-3xl font-bold underline text-blue-500">hex8x8</p>
-    </div>
-  );
+  return <Home />;
 }
 
 export default App;

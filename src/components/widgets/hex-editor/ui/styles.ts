@@ -8,11 +8,6 @@ export const container = css`
   min-width: 300px;
 `;
 
-export const actionsContainer = css`
-  display: flex;
-  gap: 16px;
-`;
-
 export const inputGrid = css`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
