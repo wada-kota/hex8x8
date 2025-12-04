@@ -74,7 +74,6 @@ export const colorsWrapper = css`
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  justify-content: center;
   min-height: 64px;
 `;
 
