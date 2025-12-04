@@ -20,9 +20,12 @@ interface Props {
 
 export const HexEditor: FC<Props> = ({ className, rows, onUpdateHex }) => {
   // 対応する行の入力値を更新する
-  const handleUpdateRow = useCallback((rowIndex: number, normalized: string) => {
-    onUpdateHex(rowIndex, normalized);
-  }, []);
+  const handleUpdateRow = useCallback(
+    (rowIndex: number, normalized: string) => {
+      onUpdateHex(rowIndex, normalized);
+    },
+    [onUpdateHex],
+  );
 
   return (
     <div className={className} css={styles.container}>
