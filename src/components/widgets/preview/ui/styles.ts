@@ -2,6 +2,7 @@ import { css } from '@emotion/react';
 
 export const container = css`
   display: flex;
+  width: 100%;
 `;
 
 export const indexColumn = css`
