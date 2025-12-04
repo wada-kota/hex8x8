@@ -64,7 +64,7 @@ export const Grid: FC<Props> = ({
         stroke={color}
         strokeWidth={2}
       />
-      {[...verticalLines, ...horizontalLines]}
+      {verticalLines.concat(horizontalLines)}
     </svg>
   );
 };
