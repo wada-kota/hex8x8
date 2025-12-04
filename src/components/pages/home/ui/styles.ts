@@ -41,7 +41,7 @@ export const previewColumn = css`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 24px;
+  gap: 36px;
   width: 100%;
   max-width: 648px;
   padding: 24px 48px;
@@ -65,12 +65,9 @@ export const buttonContainer = css`
   width: 100%;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
     display: grid;
     grid-template-columns: 1fr;
+    justify-items: center;
     gap: 12px;
     padding: 16px;
     padding-bottom: calc(16px + env(safe-area-inset-bottom));
@@ -79,6 +76,19 @@ export const buttonContainer = css`
     border-top: 1px solid #e0e0e0;
     box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
     z-index: 10;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+`;
+
+export const button = css`
+  flex: 1;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    max-width: 80%;
+    width: 100%;
   }
 `;
 
@@ -104,7 +114,6 @@ export const actionsContainer = css`
   display: flex;
   justify-content: space-between;
   width: 100%;
-  max-width: 420px;
   order: -1;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
@@ -119,7 +128,11 @@ export const undoRedoButtons = css`
 
 export const operationButtons = css`
   display: flex;
-  gap: 8px;
+  gap: 16px;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    gap: 8px;
+  }
 `;
 
 export const sectionTitle = css`
