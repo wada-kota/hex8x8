@@ -3,6 +3,7 @@ import { css } from '@emotion/react';
 export const container = css`
   display: flex;
   width: 100%;
+  height: 100%;
 `;
 
 export const indexColumn = css`
@@ -20,9 +21,11 @@ export const indexItem = (pixelSize: number) => css`
   height: ${pixelSize}px;
 `;
 
-export const boardContainer = css`
+export const boardContainer = (boardSize: number, pixelSize: number) => css`
   position: relative;
-  width: fit-content;
+  width: ${boardSize * pixelSize}px;
+  height: ${boardSize * pixelSize}px;
+  flex-shrink: 0;
 `;
 
 export const transparentBackground = (boardSize: number, pixelSize: number) => css`

@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, useRef, useEffect, useState } from 'react';
 
 import { Grid } from '@/components/entities/grid';
 import { Board } from '@/components/entities/board';
@@ -39,15 +39,54 @@ export const Preview: FC<Props> = ({
   backgroundColor,
   onTogglePixel,
 }) => {
-  // TODO: スケール機能を実装する
-  const pixelSize = 24;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const indexColumnRef = useRef<HTMLDivElement>(null);
+  const [pixelSize, setPixelSize] = useState(24);
   // TODO: グリッド色の設定機能
   const gridColor = '#bababa';
 
+  useEffect(() => {
+    const container = containerRef.current;
+    const indexColumn = indexColumnRef.current;
+    if (!container || !indexColumn) return;
+
+    const updatePixelSize = () => {
+      const containerRect = container.getBoundingClientRect();
+      const indexColumnRect = indexColumn.getBoundingClientRect();
+      const indexColumnWidth = indexColumnRect.width;
+      const availableWidth = containerRect.width - indexColumnWidth;
+      const availableHeight = containerRect.height;
+
+      // 幅と高さの小さい方に合わせて正方形にする
+      const squareSize = Math.min(availableWidth, availableHeight);
+      const calculatedPixelSize = Math.floor(squareSize / board.size);
+
+      if (calculatedPixelSize > 0) {
+        setPixelSize(calculatedPixelSize);
+      }
+    };
+
+    // 初回計算
+    updatePixelSize();
+
+    // ResizeObserver でサイズ変更を監視
+    const resizeObserver = new ResizeObserver(updatePixelSize);
+    resizeObserver.observe(container);
+    resizeObserver.observe(indexColumn);
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, [board.size]);
+
   return (
-    <div className={className} css={styles.container}>
+    <div ref={containerRef} className={className} css={styles.container}>
       {/* 行番号 */}
-      <div className="text-gray-500 text-sm leading-none" css={styles.indexColumn}>
+      <div
+        ref={indexColumnRef}
+        className="text-gray-500 text-sm leading-none"
+        css={styles.indexColumn}
+      >
         {Array.from({ length: board.size }, (_, i) => (
           <span key={`line-${i}`} css={styles.indexItem(pixelSize)}>
             {i + 1}
@@ -56,7 +95,7 @@ export const Preview: FC<Props> = ({
       </div>
 
       {/* 盤面 */}
-      <div className="w-fit relative" css={styles.boardContainer}>
+      <div css={styles.boardContainer(board.size, pixelSize)}>
         {/* 透明背景レイヤー（最下層） */}
         <div css={styles.transparentBackground(board.size, pixelSize)} />
 
