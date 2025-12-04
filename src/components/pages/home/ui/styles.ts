@@ -36,6 +36,7 @@ export const previewColumn = css`
 
 export const buttonContainer = css`
   display: flex;
+  justify-content: space-around;
   gap: 16px;
   width: 100%;
 
@@ -76,6 +77,13 @@ export const editorColumn = css`
 export const actionsContainer = css`
   display: flex;
   justify-content: space-between;
+  width: 100%;
+  max-width: 420px;
+  order: -1;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    order: 0;
+  }
 `;
 
 export const undoRedoButtons = css`
