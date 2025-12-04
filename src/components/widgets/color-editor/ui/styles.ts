@@ -74,7 +74,21 @@ export const colorsWrapper = css`
   display: flex;
   gap: 16px;
   align-items: flex-start;
+  justify-content: center;
   min-height: 64px;
+`;
+
+export const recentColorList = css`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  max-width: 265px;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    gap: 12px 23px;
+    max-width: 100%;
+  }
 `;
 
 export const sheetTriggerWrapper = css`
@@ -118,13 +132,6 @@ export const sheetContentWrapper = css`
   display: flex;
   justify-content: center;
   ${hidePickerFields}
-`;
-
-export const recentColorList = css`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  align-items: center;
 `;
 
 export const transparentColorButton = css`
