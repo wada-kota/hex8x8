@@ -51,28 +51,25 @@ export const Preview: FC<Props> = ({
     if (!container || !indexColumn) return;
 
     const updatePixelSize = () => {
-      const containerRect = container.getBoundingClientRect();
-      const indexColumnRect = indexColumn.getBoundingClientRect();
-      const indexColumnWidth = indexColumnRect.width;
-      const availableWidth = containerRect.width - indexColumnWidth;
-      const availableHeight = containerRect.height;
+      const { width, height } = container.getBoundingClientRect();
 
-      // 幅と高さの小さい方に合わせて正方形にする
-      const squareSize = Math.min(availableWidth, availableHeight);
-      const calculatedPixelSize = Math.floor(squareSize / board.size);
+      // 幅: 行番号1列分 + 右マージン(8px) を含めた上で、セルサイズを算出
+      const widthPerCell = Math.floor((width - 8) / (board.size + 1));
+      const heightPerCell = Math.floor(height / board.size);
+      const nextPixelSize = Math.max(1, Math.min(widthPerCell, heightPerCell));
 
-      if (calculatedPixelSize > 0) {
-        setPixelSize(calculatedPixelSize);
-      }
+      setPixelSize((prev) => (prev === nextPixelSize ? prev : nextPixelSize));
     };
 
     // 初回計算
     updatePixelSize();
 
     // ResizeObserver でサイズ変更を監視
-    const resizeObserver = new ResizeObserver(updatePixelSize);
+    const resizeObserver = new ResizeObserver(() => {
+      // レイアウト反映後に計算して揺れを抑える
+      requestAnimationFrame(updatePixelSize);
+    });
     resizeObserver.observe(container);
-    resizeObserver.observe(indexColumn);
 
     return () => {
       if (resizeObserver) {
