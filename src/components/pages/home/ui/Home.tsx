@@ -31,7 +31,7 @@ export const Home: FC = () => {
 
   return (
     <div css={styles.pageContainer}>
-      <h2 css={styles.title}>HexArt Generator</h2>
+      <h2 css={styles.title}>Pixel Art Creator</h2>
       <div css={styles.previewColumn}>
         <Preview
           board={board}
