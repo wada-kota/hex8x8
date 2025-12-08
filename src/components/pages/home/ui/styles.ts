@@ -119,6 +119,7 @@ export const editorColumn = css`
 export const actionsContainer = css`
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   width: 100%;
   order: -1;
 
@@ -134,6 +135,7 @@ export const undoRedoButtons = css`
 
 export const operationButtons = css`
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
