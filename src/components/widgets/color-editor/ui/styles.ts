@@ -72,21 +72,25 @@ export const recentColorsTitle = css`
 
 export const colorsWrapper = css`
   display: flex;
-  gap: 16px;
   align-items: flex-start;
-  min-height: 64px;
+  gap: 16px;
+  min-height: 68px;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    min-height: 60px;
+  }
 `;
 
 export const recentColorList = css`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 24px;
-  max-width: 265px;
+  gap: 12px 25px;
+  max-width: 100%;
+  width: 100%;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     gap: 12px 23px;
-    max-width: 100%;
   }
 `;
 
@@ -134,8 +138,8 @@ export const sheetContentWrapper = css`
 `;
 
 export const transparentColorButton = css`
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 9999px;
   border: 1px solid hsl(var(--border));
   background-image:
@@ -152,11 +156,16 @@ export const transparentColorButton = css`
   &:hover {
     transform: scale(1.1);
   }
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    width: 24px;
+    height: 24px;
+  }
 `;
 
 export const recentColorButton = (color: string) => css`
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 9999px;
   cursor: pointer;
   border: 1px solid transparent;
@@ -166,13 +175,22 @@ export const recentColorButton = (color: string) => css`
   &:hover {
     transform: scale(1.1);
   }
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    width: 24px;
+    height: 24px;
+  }
 `;
 
 export const editorContainer = css`
   background-color: hsl(var(--background));
   border-radius: 0.5rem;
   border: 1px solid hsl(var(--border));
-  padding: 1rem;
+  padding: 8px 16px 16px 16px;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    padding-top: 4px;
+  }
 `;
 
 export const tabsList = css`
@@ -181,5 +199,9 @@ export const tabsList = css`
 `;
 
 export const tabsContent = css`
-  margin-top: 1rem;
+  margin-top: 16px;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    margin-top: 0;
+  }
 `;

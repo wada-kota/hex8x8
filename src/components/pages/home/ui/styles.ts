@@ -5,7 +5,7 @@ export const pageContainer = css`
   display: grid;
   grid-template-columns: minmax(0, 648px) minmax(0, 380px);
   grid-template-rows: auto 1fr;
-  gap: 24px 48px;
+  gap: 24px 36px;
   width: 100%;
   padding: 24px;
   justify-content: center;
@@ -15,22 +15,24 @@ export const pageContainer = css`
     display: flex;
     flex-direction: column;
     gap: 20px;
+    padding: 12px 24px;
     padding-bottom: 150px; /* 下部固定ボタンエリアの高さ分の余白 */
   }
 `;
 
 export const title = css`
   grid-row: 1;
-  grid-column: 1;
+  grid-column: 1 / -1;
   font-size: 24px;
   font-weight: 600;
   line-height: 1.5;
   color: var(--foreground);
-  align-self: start;
+  align-self: center;
+  justify-self: center;
   text-align: center;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
-    align-self: center;
+    font-size: 18px;
   }
 `;
 
@@ -56,6 +58,7 @@ export const previewColumn = css`
   align-self: stretch;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    gap: 24px;
     max-width: 100%;
     padding: 0;
     background-color: transparent;
@@ -100,11 +103,11 @@ export const button = css`
 `;
 
 export const editorColumn = css`
-  grid-row: 1 / 3;
+  grid-row: 2;
   grid-column: 2;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 36px;
   padding: 24px;
   background-color: #fafafa;
   border: 1px solid #e0e0e0;
@@ -113,7 +116,7 @@ export const editorColumn = css`
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     max-width: 100%;
-    padding: 16px;
+    padding: 12px 16px;
   }
 `;
 
