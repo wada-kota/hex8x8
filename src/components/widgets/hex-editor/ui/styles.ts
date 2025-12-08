@@ -3,7 +3,7 @@ import { css } from '@emotion/react';
 export const container = css`
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 24px;
   min-width: 300px;
 `;
