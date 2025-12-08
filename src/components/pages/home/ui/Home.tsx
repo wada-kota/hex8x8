@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, useCallback } from 'react';
 
 import { Preview } from '@/components/widgets/preview';
 import { HexEditor } from '@/components/widgets/hex-editor';
@@ -9,6 +9,7 @@ import { Icon } from '@/components/shared/ui/icons/icon';
 import { useBoardState, boardToHexRows } from '@/components/widgets/board-editor';
 
 import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
+import { downloadBoardAsPng } from '@/components/features/download/lib/downloadBoardAsPng';
 
 import * as styles from './styles';
 
@@ -28,6 +29,17 @@ export const Home: FC = () => {
 
   const colorState = useColorState();
   const rows = boardToHexRows(board);
+  const handleDownloadPng = useCallback(() => {
+    downloadBoardAsPng(board, {
+      pixelColor: colorState.colors.pixel,
+      backgroundColor: colorState.colors.background,
+      // TODO: 出力スケールのUI連動（ユーザ指定）を実装する
+      scale: 48,
+      // TODO: グリッド線の有無・色をUIで切り替えできるようにする
+      grid: { enabled: true },
+      fileName: 'pixel-art.png',
+    });
+  }, [board, colorState.colors.background, colorState.colors.pixel]);
 
   return (
     <div css={styles.pageContainer}>
@@ -72,7 +84,7 @@ export const Home: FC = () => {
         </div>
 
         <div css={styles.buttonContainer}>
-          <Button css={styles.button}>
+          <Button css={styles.button} onClick={handleDownloadPng}>
             <Icon icon="download" />
             Download PNG
           </Button>

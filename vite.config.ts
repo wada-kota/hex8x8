@@ -18,4 +18,12 @@ export default defineConfig({
       '@shared': path.resolve(__dirname, 'src/components/shared'),
     },
   },
+  build: {
+    rollupOptions: {
+      external: ['canvas'],
+    },
+  },
+  optimizeDeps: {
+    exclude: ['canvas'],
+  },
 });
