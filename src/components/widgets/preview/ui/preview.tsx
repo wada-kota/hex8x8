@@ -51,12 +51,14 @@ export const Preview: FC<Props> = ({
     if (!container || !indexColumn) return;
 
     const updatePixelSize = () => {
-      const { width, height } = container.getBoundingClientRect();
+      const indexRatio = 0.7;
+      const indexMargin = 6;
 
-      // 幅: 行番号1列分 + 右マージン(8px) を含めた上で、セルサイズを算出
-      const widthPerCell = Math.floor((width - 8) / (board.size + 1));
-      const heightPerCell = Math.floor(height / board.size);
-      const nextPixelSize = Math.max(1, Math.min(widthPerCell, heightPerCell));
+      const { width } = container.getBoundingClientRect();
+
+      // 行番号列 0.7 列ぶん + 右マージンを考慮
+      const widthPerCell = Math.floor((width - indexMargin) / (board.size + indexRatio));
+      const nextPixelSize = Math.max(1, Math.min(widthPerCell, 56));
 
       setPixelSize((prev) => (prev === nextPixelSize ? prev : nextPixelSize));
     };
@@ -114,6 +116,9 @@ export const Preview: FC<Props> = ({
           <Grid color={gridColor} boardSize={board.size} pixelSize={pixelSize} />
         </div>
       </div>
+
+      {/* 見た目上のバランスを取るためのスペーサー（行番号列と同じ幅） */}
+      <div css={styles.indexSpacer(board.size, pixelSize)} aria-hidden />
     </div>
   );
 };

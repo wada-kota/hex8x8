@@ -1,4 +1,5 @@
 import { css } from '@emotion/react';
+import { MEDIA_QUERY } from '@/components/shared/config/constants';
 
 export const container = css`
   display: flex;
@@ -20,6 +21,11 @@ export const indexItem = (pixelSize: number) => css`
   align-items: center;
   width: ${pixelSize}px;
   height: ${pixelSize}px;
+
+  @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+    width: ${pixelSize * 0.7}px;
+    height: ${pixelSize}px;
+  }
 `;
 
 export const boardContainer = (boardSize: number, pixelSize: number) => css`
@@ -57,4 +63,10 @@ export const gridLayer = css`
   inset: 0;
   z-index: 2;
   pointer-events: none;
+`;
+
+export const indexSpacer = (boardSize: number, pixelSize: number) => css`
+  width: ${pixelSize * 0.7 + 5}px;
+  height: ${boardSize * pixelSize}px;
+  flex-shrink: 0;
 `;
