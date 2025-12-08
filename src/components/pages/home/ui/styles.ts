@@ -16,7 +16,7 @@ export const pageContainer = css`
     flex-direction: column;
     gap: 20px;
     padding: 12px 24px;
-    padding-bottom: 150px; /* 下部固定ボタンエリアの高さ分の余白 */
+    padding-bottom: 100px; /* 下部固定ボタンエリアの高さ分の余白 */
   }
 `;
 
@@ -75,11 +75,10 @@ export const buttonContainer = css`
   padding-top: 16px;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
     justify-items: center;
     gap: 12px;
-    padding: 16px;
+    padding: 16px 8px;
     padding-bottom: calc(16px + env(safe-area-inset-bottom));
     background-color: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
@@ -97,8 +96,8 @@ export const button = css`
   flex: 1;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
-    max-width: 80%;
-    width: 100%;
+    max-width: 300px;
+    width: 50%;
   }
 `;
 
