@@ -69,6 +69,7 @@ export const buttonContainer = css`
   justify-content: space-around;
   gap: 16px;
   width: 100%;
+  padding-top: 16px;
 
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     display: grid;
