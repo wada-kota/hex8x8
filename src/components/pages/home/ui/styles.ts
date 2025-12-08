@@ -35,6 +35,11 @@ export const title = css`
 `;
 
 export const previewColumn = css`
+  /* * 動的な左右 padding の計算 
+   * W (画面幅) は 100vw を使用し、pxに変換した上で計算を行う
+   */
+  --dynamic-padding-h: calc(24px + (100vw - 769px) * 0.08);
+
   grid-row: 2;
   grid-column: 1;
   display: flex;
@@ -44,7 +49,7 @@ export const previewColumn = css`
   gap: 36px;
   width: 100%;
   max-width: 648px;
-  padding: 24px 48px;
+  padding: 24px clamp(24px, var(--dynamic-padding-h), 48px);
   background-color: #fafafa;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
@@ -55,6 +60,7 @@ export const previewColumn = css`
     padding: 0;
     background-color: transparent;
     border: none;
+    align-items: center;
   }
 `;
 

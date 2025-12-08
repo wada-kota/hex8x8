@@ -4,7 +4,7 @@ export const container = css`
   display: flex;
   width: 100%;
   height: 100%;
-  align-items: flex-start;
+  align-items: center;
 `;
 
 export const indexColumn = css`
