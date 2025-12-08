@@ -5,12 +5,15 @@ export const container = css`
   flex-direction: column;
   align-items: center;
   gap: 24px;
-  min-width: 300px;
 `;
 
 export const inputGrid = css`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1rem;
-  row-gap: 0.5rem;
+  column-gap: 16px;
+  row-gap: 8px;
+
+  @media (max-width: 768px) {
+    gap: 8px;
+  }
 `;

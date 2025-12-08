@@ -30,7 +30,7 @@ export const HexEditor: FC<Props> = ({ className, rows, onUpdateHex }) => {
   return (
     <div className={className} css={styles.container}>
       {/* Hex 入力欄 */}
-      <div className="min-w-[300px]" css={styles.inputGrid}>
+      <div css={styles.inputGrid}>
         {rows.map((normalized, rowIndex) => (
           <HexRowInput
             key={rowIndex}
