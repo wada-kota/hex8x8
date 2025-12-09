@@ -6,6 +6,14 @@ import { ColorEditor, useColorState } from '@/components/widgets/color-editor';
 import { Button } from '@/components/shared/ui/button';
 import { Icon } from '@/components/shared/ui/icons/icon';
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/shared/ui/dialog';
+import {
   Sheet,
   SheetContent,
   SheetHeader,
@@ -51,6 +59,7 @@ export const Home: FC = () => {
   const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
   const [tweetText, setTweetText] = useState<string>('#hex8x8 #pixelart');
   const [isPosting, setIsPosting] = useState(false);
+  const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
 
   const handleDownloadPng = useCallback(() => {
     downloadBoardAsPng(board, {
@@ -104,10 +113,21 @@ export const Home: FC = () => {
     }
   }, [previewImageUrl]);
 
-  // 投稿する
+  // 確認ダイアログを開く
+  const handleOpenConfirmDialog = useCallback(() => {
+    setIsConfirmDialogOpen(true);
+  }, []);
+
+  // 確認ダイアログを閉じる
+  const handleCloseConfirmDialog = useCallback(() => {
+    setIsConfirmDialogOpen(false);
+  }, []);
+
+  // 実際に投稿する
   const handleConfirmShare = useCallback(async () => {
     if (!previewImageUrl) return;
 
+    setIsConfirmDialogOpen(false);
     setIsPosting(true);
     try {
       const result = await shareOnXWithImage({
@@ -225,8 +245,8 @@ export const Home: FC = () => {
           </div>
 
           <SheetFooter>
-            <Button onClick={handleConfirmShare} disabled={isPosting || !previewImageUrl}>
-              {isPosting ? '投稿中...' : '投稿する'}
+            <Button onClick={handleOpenConfirmDialog} disabled={isPosting || !previewImageUrl}>
+              投稿する
             </Button>
             <Button variant="secondary" onClick={handleCloseShareModal} disabled={isPosting}>
               キャンセル
@@ -234,6 +254,24 @@ export const Home: FC = () => {
           </SheetFooter>
         </SheetContent>
       </Sheet>
+
+      {/* 最終確認ダイアログ */}
+      <Dialog open={isConfirmDialogOpen} onOpenChange={setIsConfirmDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>投稿の確認</DialogTitle>
+            <DialogDescription style={{ paddingTop: '8px' }}>
+              本当にXに投稿してよろしいですか？
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="secondary" onClick={handleCloseConfirmDialog}>
+              キャンセル
+            </Button>
+            <Button onClick={handleConfirmShare}>投稿する</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <div css={styles.editorColumn}>
         {/* ヘキサエディタ */}

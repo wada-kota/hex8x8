@@ -1,4 +1,16 @@
 export { Button, buttonVariants } from './button';
+export {
+  Dialog,
+  DialogPortal,
+  DialogOverlay,
+  DialogClose,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogFooter,
+  DialogTitle,
+  DialogDescription,
+} from './dialog';
 export { Icon } from './icons/icon';
 export { Input } from './input';
 export {
