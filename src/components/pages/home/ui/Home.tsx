@@ -21,6 +21,7 @@ import {
   SheetDescription,
   SheetFooter,
 } from '@/components/shared/ui/sheet';
+import { useToast } from '@/components/shared/ui/toast';
 
 import { useBoardState, boardToHexRows } from '@/components/widgets/board-editor';
 
@@ -53,6 +54,8 @@ export const Home: FC = () => {
 
   const colorState = useColorState();
   const rows = boardToHexRows(board);
+
+  const { addToast } = useToast();
 
   // 確認モーダルの状態
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -89,7 +92,11 @@ export const Home: FC = () => {
       );
 
       if (!blob || !(blob instanceof Blob)) {
-        alert('画像の生成に失敗しました');
+        addToast({
+          title: 'エラー',
+          description: '画像の生成に失敗しました',
+          variant: 'destructive',
+        });
         return;
       }
 
@@ -99,7 +106,11 @@ export const Home: FC = () => {
       setIsShareModalOpen(true);
     } catch (error) {
       console.error('Failed to generate preview image:', error);
-      alert('画像の生成に失敗しました');
+      addToast({
+        title: 'エラー',
+        description: '画像の生成に失敗しました',
+        variant: 'destructive',
+      });
     }
   }, [board, colorState.colors.pixel, colorState.colors.background]);
 
@@ -143,13 +154,25 @@ export const Home: FC = () => {
           window.open(result.tweetUrl, '_blank');
         }
         handleCloseShareModal();
-        alert('Xに投稿しました！');
+        addToast({
+          title: '投稿完了',
+          description: 'Xに投稿しました！',
+          variant: 'default',
+        });
       } else {
-        alert(`Xへの投稿に失敗しました: ${result.error}`);
+        addToast({
+          title: '投稿失敗',
+          description: `Xへの投稿に失敗しました: ${result.error}`,
+          variant: 'destructive',
+        });
       }
     } catch (error) {
       console.error('Failed to share on X:', error);
-      alert('Xへの投稿に失敗しました');
+      addToast({
+        title: '投稿失敗',
+        description: 'Xへの投稿に失敗しました',
+        variant: 'destructive',
+      });
     } finally {
       setIsPosting(false);
     }
