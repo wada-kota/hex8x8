@@ -218,11 +218,11 @@ export const Home: FC = () => {
               onClick={() => randomizePixels(colorState.colors.pixel)}
             >
               <Icon icon="dice" />
-              Randomize
+              ランダム生成
             </Button>
             <Button variant="destructive" size="sm" onClick={clearPixels}>
               <Icon icon="trash" />
-              Clear
+              リセット
             </Button>
           </div>
         </div>
@@ -230,11 +230,11 @@ export const Home: FC = () => {
         <div css={styles.buttonContainer}>
           <Button css={styles.button} onClick={handleDownloadPng}>
             <Icon icon="download" />
-            Download PNG
+            PNGをダウンロード
           </Button>
           <Button variant="secondary" css={styles.button} onClick={handleOpenShareModal}>
             <Icon icon="share" />
-            Share on X
+            Xでシェア
           </Button>
         </div>
       </div>
@@ -251,7 +251,7 @@ export const Home: FC = () => {
             {/* 画像プレビュー */}
             {previewImageUrl && (
               <div css={{ display: 'flex', justifyContent: 'center' }}>
-                <img src={previewImageUrl} alt="Preview" css={previewImage} />
+                <img src={previewImageUrl} alt="プレビュー" css={previewImage} />
               </div>
             )}
 
@@ -303,7 +303,7 @@ export const Home: FC = () => {
         <div css={styles.hexEditorWrapper}>
           <h3 css={styles.sectionTitle}>
             <Icon icon="code" size={18} />
-            HEX Editor
+            HEXエディタ
           </h3>
           <HexEditor
             rows={rows}
@@ -317,7 +317,7 @@ export const Home: FC = () => {
         <div css={styles.colorEditorWrapper}>
           <h3 css={styles.sectionTitle}>
             <Icon icon="palette" size={16} />
-            Color Palette
+            カラーパレット
           </h3>
           <ColorEditor colorState={colorState} />
         </div>
