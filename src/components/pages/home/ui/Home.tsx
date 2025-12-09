@@ -1,17 +1,33 @@
-import { type FC, useCallback } from 'react';
+import { type FC, useCallback, useState } from 'react';
 
 import { Preview } from '@/components/widgets/preview';
 import { HexEditor } from '@/components/widgets/hex-editor';
 import { ColorEditor, useColorState } from '@/components/widgets/color-editor';
 import { Button } from '@/components/shared/ui/button';
 import { Icon } from '@/components/shared/ui/icons/icon';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter,
+} from '@/components/shared/ui/sheet';
 
 import { useBoardState, boardToHexRows } from '@/components/widgets/board-editor';
 
 import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
-import { downloadBoardAsPng } from '@/components/features/download';
+import { downloadBoardAsPng, createBoardPng } from '@/components/features/download';
+import { shareOnXWithImage } from '@/components/features/share-on-x';
 
 import * as styles from './styles';
+import {
+  sheetTitleWithPadding,
+  modalContent,
+  previewImage,
+  tweetLabel,
+  tweetTextarea,
+} from './styles';
 
 export const Home: FC = () => {
   // TODO: ボードサイズ変更機能の実装（ローンチ後）
@@ -29,6 +45,13 @@ export const Home: FC = () => {
 
   const colorState = useColorState();
   const rows = boardToHexRows(board);
+
+  // 確認モーダルの状態
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
+  const [tweetText, setTweetText] = useState<string>('#hex8x8 #pixelart');
+  const [isPosting, setIsPosting] = useState(false);
+
   const handleDownloadPng = useCallback(() => {
     downloadBoardAsPng(board, {
       pixelColor: colorState.colors.pixel,
@@ -40,6 +63,84 @@ export const Home: FC = () => {
       fileName: 'pixel-art.png',
     });
   }, [board, colorState.colors.background, colorState.colors.pixel]);
+
+  // 確認画面を開く（画像を生成してプレビュー表示）
+  const handleOpenShareModal = useCallback(async () => {
+    try {
+      // 画像を生成
+      const blob = await createBoardPng(
+        board,
+        {
+          pixelColor: colorState.colors.pixel,
+          backgroundColor: colorState.colors.background,
+          scale: 48,
+          grid: { enabled: true },
+        },
+        'browser',
+      );
+
+      if (!blob || !(blob instanceof Blob)) {
+        alert('画像の生成に失敗しました');
+        return;
+      }
+
+      // Blob URLを作成してプレビュー表示
+      const url = URL.createObjectURL(blob);
+      setPreviewImageUrl(url);
+      setIsShareModalOpen(true);
+    } catch (error) {
+      console.error('Failed to generate preview image:', error);
+      alert('画像の生成に失敗しました');
+    }
+  }, [board, colorState.colors.pixel, colorState.colors.background]);
+
+  // モーダルを閉じる
+  const handleCloseShareModal = useCallback(() => {
+    setIsShareModalOpen(false);
+    // Blob URLをクリーンアップ
+    if (previewImageUrl) {
+      URL.revokeObjectURL(previewImageUrl);
+      setPreviewImageUrl(null);
+    }
+  }, [previewImageUrl]);
+
+  // 投稿する
+  const handleConfirmShare = useCallback(async () => {
+    if (!previewImageUrl) return;
+
+    setIsPosting(true);
+    try {
+      const result = await shareOnXWithImage({
+        board,
+        pixelColor: colorState.colors.pixel,
+        backgroundColor: colorState.colors.background,
+        text: tweetText,
+      });
+
+      if (result.success) {
+        // 成功したらツイートURLを開く
+        if (result.tweetUrl) {
+          window.open(result.tweetUrl, '_blank');
+        }
+        handleCloseShareModal();
+        alert('Xに投稿しました！');
+      } else {
+        alert(`Xへの投稿に失敗しました: ${result.error}`);
+      }
+    } catch (error) {
+      console.error('Failed to share on X:', error);
+      alert('Xへの投稿に失敗しました');
+    } finally {
+      setIsPosting(false);
+    }
+  }, [
+    board,
+    colorState.colors.pixel,
+    colorState.colors.background,
+    tweetText,
+    previewImageUrl,
+    handleCloseShareModal,
+  ]);
 
   return (
     <div css={styles.pageContainer}>
@@ -88,12 +189,51 @@ export const Home: FC = () => {
             <Icon icon="download" />
             Download PNG
           </Button>
-          <Button variant="secondary" css={styles.button}>
+          <Button variant="secondary" css={styles.button} onClick={handleOpenShareModal}>
             <Icon icon="share" />
             Share on X
           </Button>
         </div>
       </div>
+
+      {/* 投稿確認モーダル */}
+      <Sheet open={isShareModalOpen} onOpenChange={setIsShareModalOpen}>
+        <SheetContent side="right">
+          <SheetHeader>
+            <SheetTitle css={sheetTitleWithPadding}>Xに投稿する</SheetTitle>
+            <SheetDescription>内容を確認してから投稿してください。</SheetDescription>
+          </SheetHeader>
+
+          <div css={modalContent}>
+            {/* 画像プレビュー */}
+            {previewImageUrl && (
+              <div css={{ display: 'flex', justifyContent: 'center' }}>
+                <img src={previewImageUrl} alt="Preview" css={previewImage} />
+              </div>
+            )}
+
+            {/* ツイート本文プレビュー */}
+            <div>
+              <label css={tweetLabel}>ツイート本文</label>
+              <textarea
+                value={tweetText}
+                onChange={(e) => setTweetText(e.target.value)}
+                css={tweetTextarea}
+                placeholder="ツイート本文を入力..."
+              />
+            </div>
+          </div>
+
+          <SheetFooter>
+            <Button onClick={handleConfirmShare} disabled={isPosting || !previewImageUrl}>
+              {isPosting ? '投稿中...' : '投稿する'}
+            </Button>
+            <Button variant="secondary" onClick={handleCloseShareModal} disabled={isPosting}>
+              キャンセル
+            </Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
 
       <div css={styles.editorColumn}>
         {/* ヘキサエディタ */}

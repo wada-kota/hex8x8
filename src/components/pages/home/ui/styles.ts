@@ -168,3 +168,39 @@ export const colorEditorWrapper = css`
     order: 2;
   }
 `;
+
+// Share Modal Styles
+export const sheetTitleWithPadding = css({
+  paddingTop: '16px',
+});
+
+export const modalContent = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '36px',
+  padding: '0 16px',
+});
+
+export const previewImage = css({
+  maxWidth: '100%',
+  height: 'auto',
+  border: '1px solid #e0e0e0',
+  borderRadius: '8px',
+});
+
+export const tweetLabel = css({
+  display: 'block',
+  marginBottom: '8px',
+  fontSize: '14px',
+  fontWeight: '500',
+});
+
+export const tweetTextarea = css({
+  width: '100%',
+  minHeight: '100px',
+  padding: '8px',
+  border: '1px solid #e0e0e0',
+  borderRadius: '4px',
+  fontSize: '14px',
+  fontFamily: 'inherit',
+});
