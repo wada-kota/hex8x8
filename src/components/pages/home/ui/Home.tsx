@@ -9,7 +9,7 @@ import { Icon } from '@/components/shared/ui/icons/icon';
 import { useBoardState, boardToHexRows } from '@/components/widgets/board-editor';
 
 import { DEFAULT_BOARD_SIZE } from '@/components/shared/config/board';
-import { downloadBoardAsPng } from '@/components/features/download/lib/downloadBoardAsPng';
+import { downloadBoardAsPng } from '@/components/features/download';
 
 import * as styles from './styles';
 
