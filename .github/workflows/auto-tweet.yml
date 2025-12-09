@@ -2,8 +2,8 @@ name: Auto Tweet Random Art
 
 on:
   schedule:
-    # 毎日午前9時に実行（UTCなので、日本時間で18時）
-    - cron: '0 0 * * *'
+    # 毎日24時に実行
+    - cron: '0 15 * * *'
   workflow_dispatch: # 手動実行も可能
 
 jobs:
