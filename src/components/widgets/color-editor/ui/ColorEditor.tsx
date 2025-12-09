@@ -120,7 +120,7 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
 
       {/* 最近使った色 */}
       <div css={styles.recentColorsContainer}>
-        <p css={styles.recentColorsTitle}>Recent Colors</p>
+        <p css={styles.recentColorsTitle}>最近使った色</p>
         <div css={styles.colorsWrapper}>
           <div css={styles.recentColorList}>
             {isBackground && (
@@ -185,10 +185,10 @@ export const ColorEditor: FC<Props> = ({ className, colorState }) => {
       {/* ピクセル色・背景色の切り替えタブ */}
       <TabsList css={styles.tabsList}>
         <TabsTrigger variant="underline" value="pixel">
-          pixel
+          ピクセル
         </TabsTrigger>
         <TabsTrigger variant="underline" value="background">
-          background
+          背景
         </TabsTrigger>
       </TabsList>
 
