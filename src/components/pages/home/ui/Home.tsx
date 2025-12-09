@@ -138,7 +138,6 @@ export const Home: FC = () => {
   const handleConfirmShare = useCallback(async () => {
     if (!previewImageUrl) return;
 
-    setIsConfirmDialogOpen(false);
     setIsPosting(true);
     try {
       const result = await shareOnXWithImage({
@@ -153,6 +152,7 @@ export const Home: FC = () => {
         if (result.tweetUrl) {
           window.open(result.tweetUrl, '_blank');
         }
+        setIsConfirmDialogOpen(false);
         handleCloseShareModal();
         addToast({
           title: '投稿完了',
@@ -269,7 +269,7 @@ export const Home: FC = () => {
 
           <SheetFooter>
             <Button onClick={handleOpenConfirmDialog} disabled={isPosting || !previewImageUrl}>
-              投稿する
+              {isPosting ? '投稿中...' : '投稿する'}
             </Button>
             <Button variant="secondary" onClick={handleCloseShareModal} disabled={isPosting}>
               キャンセル
@@ -288,10 +288,12 @@ export const Home: FC = () => {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="secondary" onClick={handleCloseConfirmDialog}>
+            <Button variant="secondary" onClick={handleCloseConfirmDialog} disabled={isPosting}>
               キャンセル
             </Button>
-            <Button onClick={handleConfirmShare}>投稿する</Button>
+            <Button onClick={handleConfirmShare} disabled={isPosting}>
+              {isPosting ? '投稿中...' : '投稿する'}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
