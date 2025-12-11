@@ -147,7 +147,7 @@ async function main() {
 
     console.log('🐦 Posting tweet...');
     const tweet = await twitterClient.v2.tweet({
-      text: `#hex8x8 #pixelart #randomart`,
+      text: `#hex8x8 #ドット絵 #pixelart #randomart`,
       media: {
         media_ids: [mediaId],
       },

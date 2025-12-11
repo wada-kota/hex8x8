@@ -93,7 +93,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
 
     // デフォルトのツイート本文
-    const tweetText = text || '#pixelart #hex8x8 #generativeart';
+    const tweetText = text || '#hex8x8 #ドット絵 #pixelart #randomart';
 
     // ツイート投稿
     const tweet = await twitterClient.v2.tweet({
