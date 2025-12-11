@@ -29,7 +29,7 @@ const overridePickerStyles = css`
     padding: 6px 0 !important;
 
     @media ${MEDIA_QUERY.IS_SMART_PHONE} {
-      padding: 4px 0 !important;
+      padding: 6px 0 24px !important;
     }
   }
 
@@ -64,10 +64,6 @@ const overridePickerStyles = css`
     width: 24px !important;
     height: 24px !important;
     margin-top: 6px !important;
-
-    @media ${MEDIA_QUERY.IS_SMART_PHONE} {
-      margin-top: 4px !important;
-    }
   }
 
   /* プレビューをラップしている要素 */
