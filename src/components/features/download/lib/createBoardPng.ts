@@ -85,7 +85,9 @@ function drawBoard(
 
     ctx.beginPath();
     for (let i = 0; i <= board.size; i += 1) {
-      const pos = i * scale + 0.5;
+      // Canvas の仕様上、座標 `size` の位置に線を描画すると、線の中心が `size` になり、
+      // ループの最後（右端・下端）が領域外へはみ出してしまうため調整する
+      const pos = i === board.size ? i * scale - 0.5 : i * scale + 0.5;
       ctx.moveTo(pos, 0);
       ctx.lineTo(pos, size);
       ctx.moveTo(0, pos);
