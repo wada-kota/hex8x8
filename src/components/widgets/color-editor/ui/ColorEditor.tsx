@@ -100,8 +100,8 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
             </SheetTrigger>
             <SheetContent side="bottom">
               <SheetHeader>
-                <SheetTitle>Select Color</SheetTitle>
-                <SheetDescription>Pick a color to apply.</SheetDescription>
+                <SheetTitle>色の選択</SheetTitle>
+                <SheetDescription>適用する色を選択してください。</SheetDescription>
               </SheetHeader>
               <div css={styles.sheetContentWrapper}>
                 <SketchPicker
