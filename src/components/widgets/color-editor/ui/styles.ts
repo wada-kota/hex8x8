@@ -16,10 +16,64 @@ export const pickerStyles = {
   },
 };
 
-// SketchPicker の入力フィールドを隠すための共通スタイル
-const hidePickerFields = css`
+// SketchPicker のスタイルを上書き
+const overridePickerStyles = css`
+  /* 入力フィールドを非表示 */
   & .sketch-picker > div:nth-of-type(3) {
     display: none !important;
+  }
+
+  /* --- Controls エリアの調整 --- */
+  /* Sliders (左側のバー領域) */
+  & .sketch-picker > div:nth-of-type(2) > div:nth-of-type(1) {
+    padding: 6px 0 !important;
+
+    @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+      padding: 4px 0 !important;
+    }
+  }
+
+  /*  色相バーのコンテナ */
+  & .sketch-picker > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) {
+    /* 高さを24pxに固定。色相バーも24pxになる。 */
+    height: 24px !important;
+    border-radius: 2px !important;
+  }
+  /* 色相バー */
+  &
+    .sketch-picker
+    > div:nth-of-type(2)
+    > div:nth-of-type(1)
+    > div:nth-of-type(1)
+    > div
+    > div
+    > div
+    > div {
+    height: 22px !important;
+    width: 10px !important;
+    margin-top: 1px !important;
+    background: white !important;
+    border-radius: 2px !important;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.6) !important;
+    transform: translate(-5px, 0) !important;
+  }
+
+  /* --- Preview (右側の色表示) エリアの調整 --- */
+  /* プレビュー */
+  & .sketch-picker > div:nth-of-type(2) > div:nth-of-type(2) {
+    width: 24px !important;
+    height: 24px !important;
+    margin-top: 6px !important;
+
+    @media ${MEDIA_QUERY.IS_SMART_PHONE} {
+      margin-top: 4px !important;
+    }
+  }
+
+  /* プレビューをラップしている要素 */
+  & .sketch-picker > div:nth-of-type(2) > div:nth-of-type(2) > div {
+    width: 100% !important;
+    height: 100% !important;
   }
 `;
 
@@ -52,7 +106,7 @@ export const currentColorRow = css`
 
 export const inlinePickerWrapper = css`
   display: block;
-  ${hidePickerFields}
+  ${overridePickerStyles}
   @media ${MEDIA_QUERY.IS_SMART_PHONE} {
     display: none;
   }
@@ -134,7 +188,7 @@ export const sheetContentWrapper = css`
   padding: 0 24px 24px 24px;
   display: flex;
   justify-content: center;
-  ${hidePickerFields}
+  ${overridePickerStyles}
 `;
 
 export const transparentColorButton = css`
