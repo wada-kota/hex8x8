@@ -51,30 +51,13 @@ function randomHexForSize(size) {
 function generateRandomArt(boardSize = 8) {
   const board = createEmptyBoard(boardSize);
 
-  // ランダムな色を生成
-  const colors = [
-    '#FF6B6B',
-    '#4ECDC4',
-    '#45B7D1',
-    '#96CEB4',
-    '#FECA57',
-    '#FF9FF3',
-    '#54A0FF',
-    '#5F27CD',
-    '#00D2D3',
-    '#FF9F43',
-    '#FF3838',
-    '#FF9F43',
-    '#EE5A24',
-    '#009432',
-    '#0652DD',
-    '#9980FA',
-    '#FDA7DF',
-    '#F79F1F',
-    '#A3CB38',
-    '#1289A7',
-  ];
-  const pixelColor = colors[Math.floor(Math.random() * colors.length)];
+  // ランダムな色を生成 (#000000 から #FFFFFF)
+  const pixelColor =
+    '#' +
+    Math.floor(Math.random() * 16777215)
+      .toString(16)
+      .padStart(6, '0')
+      .toUpperCase();
   const backgroundColor = '#FFFFFF';
 
   for (let row = 0; row < board.size; row++) {
