@@ -63,7 +63,7 @@ export const Confirmation: Story = {
             />
           </div>
           <p style={{ fontSize: '14px', color: '#666' }}>
-            ツイート本文: #hex8x8 #pixelart #randomart
+            ツイート本文: #hex8x8 #ドット絵 #pixelart #randomart
           </p>
         </div>
 

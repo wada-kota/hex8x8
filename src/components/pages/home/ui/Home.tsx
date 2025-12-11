@@ -60,7 +60,7 @@ export const Home: FC = () => {
   // 確認モーダルの状態
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
-  const [tweetText, setTweetText] = useState<string>('#hex8x8 #pixelart');
+  const [tweetText, setTweetText] = useState<string>('#hex8x8 #ドット絵 #pixelart #randomart');
   const [isPosting, setIsPosting] = useState(false);
   const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
 
