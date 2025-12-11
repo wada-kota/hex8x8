@@ -185,7 +185,6 @@ export const previewImage = css({
   maxWidth: '100%',
   height: 'auto',
   border: '1px solid #e0e0e0',
-  borderRadius: '8px',
 });
 
 export const tweetLabel = css({
