@@ -84,9 +84,9 @@ const ColorPickerPanel: FC<ColorPanelProps> = ({
         />
       </div>
 
-      {/* 現在の色（モバイル専用） */}
+      {/* 適用中の色（モバイル専用） */}
       <div css={styles.currentColorContainer}>
-        <p css={styles.currentColorTitle}>Current Color</p>
+        <p css={styles.currentColorTitle}>適用中の色</p>
         <div css={styles.currentColorRow}>
           <Sheet>
             <SheetTrigger asChild>
