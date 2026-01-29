@@ -40,7 +40,10 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
    * MCP Apps からのピクセルデータを受け取る
    */
   useEffect(() => {
-    const handleMcpPixelsUpdate = (event: CustomEvent<{ pixels: number[][]; color: string }>) => {
+    // 互換性のため、数値(0/1)または文字列(色コード|null)を受け入れる
+    const handleMcpPixelsUpdate = (
+      event: CustomEvent<{ pixels: (number | string | null)[][]; color?: string }>,
+    ) => {
       const { pixels, color } = event.detail;
 
       if (!pixels || pixels.length !== 8) return;
@@ -50,9 +53,24 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
 
         for (let row = 0; row < 8; row++) {
           for (let col = 0; col < 8; col++) {
-            const value = pixels[row]?.[col] === 1 ? 1 : 0;
-            newBoard.pixels[row][col].value = value as 0 | 1;
-            newBoard.pixels[row][col].color = value === 1 ? color : undefined;
+            const rawValue = pixels[row]?.[col];
+
+            // ケース1: カラフル対応 (文字列)
+            if (typeof rawValue === 'string') {
+              newBoard.pixels[row][col].value = 1;
+              newBoard.pixels[row][col].color = rawValue;
+            }
+            // ケース2: 透明 (null)
+            else if (rawValue === null) {
+              newBoard.pixels[row][col].value = 0;
+              newBoard.pixels[row][col].color = undefined;
+            }
+            // ケース3: 従来の数値 (0/1)
+            else if (typeof rawValue === 'number') {
+              const value = rawValue === 1 ? 1 : 0;
+              newBoard.pixels[row][col].value = value;
+              newBoard.pixels[row][col].color = value === 1 ? color || '#FF6B35' : undefined;
+            }
           }
         }
 

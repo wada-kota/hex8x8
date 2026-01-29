@@ -20,7 +20,11 @@ SDK: `@modelcontextprotocol/sdk`, `@modelcontextprotocol/ext-apps`
 MCP Apps の仕様上、UIを表示するツール (`registerAppTool`) は引数を受け取るのが難しいため（仕様または現在の実装制限）、以下の2つのツールを組み合わせて実現しました。
 
 1. **`prepare-pixel-art` (データ準備)**
-   - 引数: `pixels` (JSON文字列の8x8配列), `color`
+   - 引数: `pixels` (JSON文字列), `color` (※後方互換用)
+   - **`pixels` の仕様**: `(string | null)[][]` 型の8x8配列
+     - 文字列: カラーコード (例: `"#FFD700"`)
+     - `null`: 透明
+     - ※ `[0, 1]` の数値配列も後方互換としてサポート（その場合 `color` 引数が使われる）
    - 役割: ピクセルデータを受け取り、サーバーのメモリ変数 `lastPixelData` に一時保存
    - UI: 表示しない（テキスト応答のみ）
 

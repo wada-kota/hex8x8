@@ -51,8 +51,9 @@ function McpAppWrapper() {
       console.log('[hex8x8] Tool result received:', result);
 
       // structuredContent からピクセルデータを取得
+      // カラフル対応: pixels は (string | null)[][] の可能性がある
       const structured = result.structuredContent as
-        | { pixels?: number[][]; color?: string }
+        | { pixels?: (number | string | null)[][]; color?: string }
         | undefined;
       if (structured?.pixels && Array.isArray(structured.pixels)) {
         console.log('[hex8x8] Pixel data received from Claude:', structured.pixels);

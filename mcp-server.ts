@@ -20,7 +20,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, 'dist');
 
 // サーバー状態: 最後に受け取ったピクセルデータを保持
-let lastPixelData: { pixels: number[][]; color: string } | null = null;
+let lastPixelData: { pixels: (string | null)[][] } | null = null;
 
 /**
  * サーバーを作成
@@ -37,26 +37,35 @@ function createServer(): McpServer {
   server.tool(
     'prepare-pixel-art',
     `ドット絵のデータを準備します。これを呼んだ後に open-pixel-editor を呼ぶと、その絵が表示されます。
-pixelsパラメータに8x8の2次元配列を渡してください。`,
+pixelsパラメータに8x8の2次元配列を渡してください。
+各要素は、色を塗る場合はカラーコード(例: "#FF0000")、塗らない場合は null です。これによりカラフルなドット絵が描けます。`,
     {
-      pixels: z.string().describe('8x8のピクセルデータ（JSON文字列）。例: [[0,1...],...]'),
-      color: z.string().optional().describe('色(16進数)'),
+      pixels: z.string().describe(`8x8のピクセルデータ（JSON文字列）。
+例: [
+  [null, "#FF0000", "#FF0000", null, ...],
+  [null, "#00FF00", "#00FF00", null, ...]
+]`),
     },
     async (args) => {
       console.error('[hex8x8] Preparing pixel art...');
       try {
         const pixels = JSON.parse(args.pixels);
-        if (Array.isArray(pixels) && pixels.length === 8) {
+        if (
+          Array.isArray(pixels) &&
+          pixels.length === 8 &&
+          Array.isArray(pixels[0]) &&
+          pixels[0].length === 8
+        ) {
+          // カラーコードの配列として保存
           lastPixelData = {
             pixels,
-            color: args.color || '#FF6B35',
           };
           console.error('[hex8x8] Pixel data prepared successfully');
           return {
             content: [
               {
                 type: 'text',
-                text: 'ドット絵データを準備しました！次に open-pixel-editor を呼んで表示してください。',
+                text: '【カラフル対応】ドット絵データを準備しました！次に open-pixel-editor を呼んで表示してください。',
               },
             ],
           };
@@ -65,7 +74,12 @@ pixelsパラメータに8x8の2次元配列を渡してください。`,
         console.error('[hex8x8] Failed to parse pixels:', e);
       }
       return {
-        content: [{ type: 'text', text: 'ドット絵データの形式が正しくありません。' }],
+        content: [
+          {
+            type: 'text',
+            text: 'ドット絵データの形式が正しくありません。8x8の配列で、各要素は文字列(色)またはnullにしてください。',
+          },
+        ],
         isError: true,
       };
     },
@@ -79,7 +93,13 @@ pixelsパラメータに8x8の2次元配列を渡してください。`,
       title: 'Pixel Art Editor',
       description: `8x8のドット絵エディタを開きます。
 事前に prepare-pixel-art でデータが準備されていれば、その絵を表示します。
-なければ空のキャンバスを開きます。`,
+なければ空のキャンバスを開きます。
+
+■ カラフルなドット絵のデータ形式例:
+[
+  [null, "#FF0000", null, ...],  // nullは透明、"#FF0000"は赤
+  ...
+]`,
       inputSchema: {},
       _meta: { ui: { resourceUri } },
     },
