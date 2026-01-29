@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 
 import type { BoardModel } from '@/components/entities/board';
 import type { Coord } from '@/components/entities/pixel';
@@ -35,6 +35,39 @@ export function useBoardState(initialSize = 8): UseTogglePixelReturn {
       return next;
     });
   }, []);
+
+  /**
+   * MCP Apps からのピクセルデータを受け取る
+   */
+  useEffect(() => {
+    const handleMcpPixelsUpdate = (event: CustomEvent<{ pixels: number[][]; color: string }>) => {
+      const { pixels, color } = event.detail;
+
+      if (!pixels || pixels.length !== 8) return;
+
+      applyChange((prev) => {
+        const newBoard = structuredClone(prev);
+
+        for (let row = 0; row < 8; row++) {
+          for (let col = 0; col < 8; col++) {
+            const value = pixels[row]?.[col] === 1 ? 1 : 0;
+            newBoard.pixels[row][col].value = value as 0 | 1;
+            newBoard.pixels[row][col].color = value === 1 ? color : undefined;
+          }
+        }
+
+        return newBoard;
+      });
+
+      console.log('[hex8x8] Board updated from MCP pixels data');
+    };
+
+    window.addEventListener('mcp-pixels-update', handleMcpPixelsUpdate as EventListener);
+
+    return () => {
+      window.removeEventListener('mcp-pixels-update', handleMcpPixelsUpdate as EventListener);
+    };
+  }, [applyChange]);
 
   /**
    * 指定座標のピクセルを反転させる
