@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Grid } from './grig';
+import { Grid } from './grid';
 
 const meta: Meta<typeof Grid> = {
   title: 'entities/grid/Grid',

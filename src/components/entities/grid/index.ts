@@ -1,1 +1,1 @@
-export { Grid } from './ui/grig';
+export { Grid } from './ui/grid';
