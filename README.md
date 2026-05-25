@@ -1,108 +1,144 @@
-# Hex -> 8x8
+# Hex → 8x8
 
-16 進数の入力から **8x8 のドット絵** を生成する SPA です。 Feature-Sliced Design（FSD）をベースに、ランダム生成・PNG 出力・スケール調整・色調整・Tweet 用テキスト生成を最小構成で実装します。
+16 進数の入力から **8×8 のフルカラードット絵** を生成する SPA。Feature-Sliced Design（FSD）ベースで、ランダム生成・PNG 出力・X 共有・MCP Apps 連携・GitHub Actions による自動投稿までを最小構成で実装しています。
+
+## 📸 Screenshots
+
+![hex8x8 demo](./docs/screenshots/hero.gif)
 
 ## 🌱 Features
 
-- Hex 値の入力
-- ランダム生成
-- PNG 出力
-- スケール調整
-- 色調整（前景・背景）
-- ライブプレビュー
-- グリッド表示切り替え
-- Tweet テキスト生成（タグ付き）
+- **Hex 入力**: 1 行ずつ 16 進数を入力してドット絵を構成
+- **ピクセル編集**: 任意のセルを直接トグル
+- **フルカラー対応**: 各ピクセルに任意の色を指定可能（色相 / 明度ピッカー UI）
+- **ランダム生成**: ワンクリックで盤面とカラーを生成
+- **ライブプレビュー** / グリッド表示切り替え / スケール調整
+- **PNG ダウンロード**: 描いた絵を画像として保存
+- **X (Twitter) 共有**: 画像とタグ付きテキストでシェア
+- **MCP Apps Server**: Claude などの MCP クライアントから直接ピクセルアートを送り込んでエディタを開ける（[詳細](./docs/mcp-implementation.md)）
+- **GitHub Actions 自動投稿**: 1 日 1 回ランダム生成したアートを自動ツイート
 
-## ⚙️ Architecture: Feature-Sliced Design
+## 🧪 Tech Stack
 
-本プロジェクトはフロントエンドのスケーラブルな設計手法である、 **Feature-Sliced Design（FSD）** に基づいて構成されています。 小規模なアプリでも将来的な拡張・再利用・チーム開発を意識して設計を分離しています。
+- **Vite** + **React 19** + **TypeScript**
+- **Emotion** / **TailwindCSS** / **Radix UI** / **lucide-react**
+- **Storybook 10** / **Vitest** / **Testing Library**
+- **ESLint** + **Prettier** + **Husky** + **lint-staged**
+- **@modelcontextprotocol/sdk** + **@modelcontextprotocol/ext-apps** (MCP Apps)
+- **twitter-api-v2** + **canvas** (自動投稿)
+- **Vercel** (デプロイ)
 
-https://feature-sliced.design/ja
+## 🚀 Quick Start
 
-### 🗺️ 概要
+```sh
+# 1. 依存解決
+npm install
 
-FSD は、フロントエンドを「責務の階層（Layers）」で整理し、 各層の中を「意味の単位（Slices）」に分割、その内部を「役割（Segments）」で構成します。
+# 2. 開発サーバ起動 (http://localhost:5173)
+npm run dev
 
-- 上位層 → 下位層の依存は OK
-- 下位層 → 上位層の依存は NG
-- スライス間の参照は、必ず index.ts を通じて行う（直 import は禁止）
+# 3. プロダクションビルド
+npm run build
 
-### 1️⃣ Layer（レイヤー）
-
-アプリ全体を責務ごとに分類した大枠です。
-各レイヤーは「どの範囲の知識を持っていいか」が明確に定義されています。
-
-```
-└─ src
-  ├─ app
-  ├─ pages
-  ├─ widgets
-  ├─ features
-  ├─ entities
-  └─ shared
+# 4. Storybook
+npm run storybook
 ```
 
-| Layer        | 役割                                                                           | 例                                 |
-| ------------ | ------------------------------------------------------------------------------ | ---------------------------------- |
-| **app**      | アプリ全体の外枠。ルーティング、Provider、レイアウト、グローバルスタイルなど。 | `App.tsx`, `providers/`, `styles/` |
-| **pages**    | ページ（画面）単位。複数の widget や feature を組み合わせて構成。              | `home/`, `settings/`               |
-| **widgets**  | ページ内セクション。複数の feature / entity を束ねて構成するコンテナ。         | `login-form/`, `control-panel/`    |
-| **features** | 機能（ユースケース）単位。1 つの操作に責務を絞る。                             | `auth/`, `pixel-art/`              |
-| **entities** | ドメインモデル単位。データ構造と関連ロジックを保持。                           | `user/`, `bitmap/`                 |
-| **shared**   | プロジェクト共通の技術リソース。汎用 UI・関数・定数など。                      | `ui/`, `lib/`, `config/`           |
+> Node.js は `package.json` の `volta` フィールドに固定されています（現在 `23.11.0`）。Volta 利用時は自動で切替されます。
 
-> 💡 app と shared は「技術的レイヤー」なので、他レイヤーのようにスライスを細かく切らず、 ui/, lib/, config/ などの **セグメント単位** で構成します。
+## 📜 Available Scripts
 
-### 2️⃣ Slice（スライス）
+| Script                    | 説明                                                     |
+| ------------------------- | -------------------------------------------------------- |
+| `npm run dev`             | Vite の開発サーバを起動                                  |
+| `npm run build`           | 型チェック付きのプロダクションビルド                     |
+| `npm run preview`         | ビルド成果物をローカルでプレビュー                       |
+| `npm run lint`            | ESLint 実行                                              |
+| `npm run format`          | Prettier で全ファイル整形                                |
+| `npm run test`            | Vitest を一回実行                                        |
+| `npm run storybook`       | Storybook を `http://localhost:6006` で起動              |
+| `npm run build-storybook` | Storybook を静的ビルド                                   |
+| `npm run mcp:build`       | MCP Apps 用の単一 HTML を `dist/mcp-app.html` にバンドル |
 
-レイヤー直下に存在する **独立したモジュール単位**。
-「ひとつの機能」「ひとつのドメイン」を表します。
+## 🔐 環境変数
+
+GitHub Actions の自動投稿でのみ使用します。ローカルでは設定不要です。
+
+| 変数名                  | 用途                            |
+| ----------------------- | ------------------------------- |
+| `X_API_KEY`             | X (Twitter) Consumer Key        |
+| `X_API_SECRET`          | X (Twitter) Consumer Secret     |
+| `X_ACCESS_TOKEN`        | X (Twitter) Access Token        |
+| `X_ACCESS_TOKEN_SECRET` | X (Twitter) Access Token Secret |
+
+`.github/workflows/auto-tweet.yml` がこれらを **GitHub Secrets** から読み込みます。リポジトリの `Settings → Secrets and variables → Actions` で登録してください。
+
+## 🤖 Claude Desktop から呼び出せる（MCP Apps）
+
+このリポジトリは **MCP Apps Server** として動作するので、Claude Desktop の会話の中から hex8x8 を呼び出してドット絵を描かせることができます。
+
+![朝日テーマで Claude が描いた例](./docs/screenshots/mcp1.png)
+
+他のテーマでも：
+
+|           「自由に描いて」           |          「宇宙の架空生物」          |
+| :----------------------------------: | :----------------------------------: |
+| ![mcp2](./docs/screenshots/mcp2.png) | ![mcp3](./docs/screenshots/mcp3.png) |
+
+### セットアップ
+
+```sh
+# 1. UI バンドルをビルド
+npm run mcp:build
+```
+
+Claude Desktop の設定ファイル `~/Library/Application Support/Claude/claude_desktop_config.json` に登録：
+
+```json
+{
+  "mcpServers": {
+    "hex8x8": {
+      "command": "npx",
+      "args": ["tsx", "/absolute/path/to/hex8x8/mcp-server.ts"]
+    }
+  }
+}
+```
+
+提供するツール:
+
+- `prepare-pixel-art`: 8×8 のピクセル配列（カラーコード or `null`）を受け取る
+- `open-pixel-editor`: バンドルされたエディタを開いて受け取った絵を表示
+
+詳細・トラブルシュートは [`docs/mcp-implementation.md`](./docs/mcp-implementation.md) を参照。
+
+## 🐦 自動投稿（GitHub Actions）
+
+`.github/workflows/auto-tweet.yml` が毎日 **JST 23:30** に起動し、`scripts/auto-tweet.cjs` がランダム生成したドット絵を画像付きでツイートします。
+
+- 起動条件: `schedule` (cron) または `workflow_dispatch` による手動実行
+- 認証: 上記の X 環境変数 4 本を GitHub Secrets に登録
+- ローカル動作確認: `node scripts/test-tweet.cjs`（投稿せず画像生成のみ）
+
+> ⚠️ GitHub Actions のスケジュールワークフローは、リポジトリに **60 日間アクティビティがないと自動的に無効化** されます。長期間 push が無かった場合は Actions タブから `Enable workflow` で再有効化してください。
+
+## 🏛️ アーキテクチャ
+
+Feature-Sliced Design（FSD）に基づき、`src/components/` 配下を以下の責務で分割しています。
 
 ```
-└─ src
-  ├─ features
-  │  └─ pixelArt ... スライス（1 つの機能）
-  └─ entities
-      └─ bitmap ... スライス（1 つのドメイン）
+src/components
+├─ app        : 外枠・Provider・グローバルスタイル
+├─ pages      : 画面単位
+├─ widgets    : ページ内セクション
+├─ features   : 機能（ユースケース）単位
+├─ entities   : ドメインモデル
+└─ shared     : 共通の技術リソース
 ```
 
-スライスは他のスライスに依存せず、**自身の公開 API (index.ts)** を通して外部と通信します。
+- 上位 → 下位の依存のみ許可、スライス間の参照は `index.ts` 経由
+- 詳細な設計方針・座標系・`model` セグメントの責務は [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) を参照
 
-### 3️⃣ Segment（セグメント）
+## 🚢 デプロイ
 
-スライス内部のディレクトリ構成。
-役割ごとに分けることで、責務を明確化します。
-
-```
-└─ src
-  └─ features
-    └─ pixelArt
-    ├─ model
-    ├─ ui
-    ├─ lib
-    └─ index.ts ... pixelArt スライスの公開 API
-```
-
-| Segment     | 役割                                       | 例                            |
-| ----------- | ------------------------------------------ | ----------------------------- |
-| **ui/**     | 見た目の定義。React コンポーネントを配置。 | `Controls.tsx`, `Preview.tsx` |
-| **model/**  | 状態・Hooks・ビジネスロジック。            | `usePixelArt.ts`              |
-| **lib/**    | 純関数・小さなユーティリティ。             | `hexToByte.ts`                |
-| **api/**    | 通信ロジック。                             | `fetchUser.ts`                |
-| **config/** | 設定・定数。                               | `palettes.ts`                 |
-
-### 🚀 アーキテクチャ方針の要約
-
-- **app/shared** は技術レイヤー。スライスを持たずセグメントで構成。
-- **entities/features** がアプリの中核。
-- **widgets/pages** が組み立て担当。
-- **全ての import は index.ts 経由**。
-- **下位 → 上位の依存は禁止**。
-
-この構成により、以下のメリットを得られます。
-
-- 小規模でもスケーラブルに保守可能
-- 各機能を単体で理解・差し替え・再利用しやすい
-- アプリが大きくなっても依存関係が破綻しにくい
-
-> 🔍 **より詳細な設計方針や座標系の仕様については [`ARCHITECTURE.md`](./docs/ARCHITECTURE.md) を参照してください。**
+[Vercel](https://hex8x8.vercel.app/) にデプロイしています。`api/share/tweet.ts` は Vercel の Serverless Function として動作します。
