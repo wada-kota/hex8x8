@@ -114,6 +114,8 @@ Claude Desktop の設定ファイル `~/Library/Application Support/Claude/claud
 
 ## 🐦 自動投稿（GitHub Actions）
 
+> ⚠️ **現在は停止中**。過去の投稿は [@hex8x8](https://x.com/hex8x8) で見られます。
+
 `.github/workflows/auto-tweet.yml` が毎日 **JST 23:30** に起動し、`scripts/auto-tweet.cjs` がランダム生成したドット絵を画像付きでツイートします。
 
 - 起動条件: `schedule` (cron) または `workflow_dispatch` による手動実行
